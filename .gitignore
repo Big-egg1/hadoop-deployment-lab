@@ -1,0 +1,12 @@
+.local/
+*.key
+*.pem
+*.pub
+id_*
+.env
+*.bundle
+*.zip
+node_modules/
+*.tmp
+*.log
+!evidence/**/*.log
