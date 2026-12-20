@@ -12,7 +12,8 @@ case ${1:-} in
     mkdir -p runtime
     cp -r /opt/hadoop/etc/hadoop/. runtime/
     for f in conf/*-site.xml conf/hadoop-env.sh; do
-      sed -e "s/hadoop01/$master/g;s/hadoop02/$second/g;s/hadoop03/$third/g" "$f" > "runtime/${f##*/}"
+      sed -e 's/hadoop01/@NN@/g;s/hadoop02/@SNN@/g;s/hadoop03/@RM@/g' \
+          -e "s/@NN@/$master/g;s/@SNN@/$second/g;s/@RM@/$third/g" "$f" > "runtime/${f##*/}"
     done
     printf '%s\n' "${nodes[@]}" >runtime/workers
     for n in "${nodes[@]}"; do node "$n" 'mkdir -p /data/{tmp,logs,pid,blocks,yarn,checkpoint}'; done

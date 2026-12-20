@@ -6,7 +6,6 @@ export PS4='+ $(hostname) $ '
 base=/lab-$(date +%s)-$$
 mkdir -p "/tmp$base"
 printf 'hadoop hdfs yarn\nhadoop hdfs\nhadoop\n' >"/tmp$base/words.txt"
-printf '%s\n' "$base" >/data/last-test
 set -x
 hostname
 date -u
@@ -19,4 +18,5 @@ grep -q 'Live_repl=3' "/tmp$base/health"
 hadoop jar "$HADOOP_HOME/share/hadoop/mapreduce/hadoop-mapreduce-examples-3.3.6.jar" wordcount "$base/words.txt" "$base/out"
 hdfs dfs -cat "$base/out/part-r-00000" | tee "/tmp$base/result"
 printf 'hadoop\t3\nhdfs\t2\nyarn\t1\n' | diff - "/tmp$base/result"
+printf '%s\n' "$base" >/data/last-test
 echo PASS

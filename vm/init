@@ -1,0 +1,24 @@
+#!/bin/busybox sh
+export PATH=/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
+/bin/busybox --install -s
+mount -t devtmpfs devtmpfs /dev
+mount -t proc proc /proc
+ln -s /proc/self/fd /dev/fd
+mount -t sysfs sysfs /sys
+mkdir -p /dev/pts /dev/shm /run/sshd /var/empty /home /data /work
+mount -t devpts devpts /dev/pts
+chmod 1777 /tmp
+hostname lab
+echo '127.0.0.1 localhost lab' >/etc/hosts
+sed -i 's/^root:[^:]*:/root:*:/' /etc/shadow
+addgroup -g 1000 hadoop
+adduser -D -u 1000 -G hadoop -s /bin/bash hadoop
+sed -i 's/^hadoop:[^:]*:/hadoop:*:/' /etc/shadow
+for m in e1000 bridge veth; do /bin/busybox modprobe "$m" || exit 1; done
+ip link set lo up
+ip link set eth0 up
+ip addr add 10.0.2.15/24 dev eth0
+ssh-keygen -q -t ed25519 -N '' -f /etc/ssh/ssh_host_ed25519_key
+/usr/sbin/sshd -o PasswordAuthentication=no -o PermitRootLogin=prohibit-password -o ListenAddress=10.0.2.15 -o AllowTcpForwarding=local -o PidFile=/run/lab.pid -e
+echo READY
+while :; do sleep 3600; done

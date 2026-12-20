@@ -44,8 +44,9 @@ for i in 0 1 2; do
       mount --bind "$2/tmp" /tmp
       mount --bind "$2/data" /data
       mount --bind "$2/home" /home/hadoop
-      /usr/sbin/sshd -e -h "$2/ssh/host" -o PasswordAuthentication=no -o AllowUsers=hadoop
-      exec /bin/busybox sleep 2147483647
+      /usr/sbin/sshd -e -h "$2/ssh/host" -o PidFile="$2/ssh/pid" -o PasswordAuthentication=no -o AllowUsers=hadoop
+      # As PID 1, bash also reaps orphaned daemon processes.
+      while :; do sleep 300 & wait "$!" || true; done
     ' _ "$n" "$dir" >"$dir/boot.log" 2>&1 </dev/null &
   fi
 done
