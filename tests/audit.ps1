@@ -29,6 +29,27 @@ foreach ($m in $links){if(!(Test-Path ("report/"+$m.Groups[1].Value))){throw $m.
 Assert-Lab ($links.Count -ge 12) "Report images ($($links.Count))"
 $embedded=[regex]::Matches((Get-Content report/技术报告.html -Raw),'data:image/png;base64,')
 Assert-Lab ($embedded.Count -eq $links.Count) 'All images embedded in HTML'
+$ha=@{}
+foreach($xml in Get-ChildItem tutorial/conf/*-site.xml){
+    foreach($p in ([xml](Get-Content $xml -Raw)).configuration.property){
+        if($ha.ContainsKey($p.name)){throw "Duplicate tutorial setting $($p.name)"}
+        $ha[$p.name]=$p.value
+    }
+}
+Assert-Lab ($ha['fs.defaultFS'] -eq 'hdfs://hdfs-cluster' -and $ha['dfs.ha.automatic-failover.enabled'] -eq 'true' -and $ha['yarn.resourcemanager.ha.enabled'] -eq 'true') 'HA configuration'
+$zk=Get-Content tutorial/evidence/01-hadoop12-quorum.log -Raw
+Assert-Lab ([regex]::Matches($zk,'Mode: leader').Count -eq 1 -and [regex]::Matches($zk,'Mode: follower').Count -eq 2) 'ZooKeeper quorum'
+foreach($daemon in 'namenode','resourcemanager'){
+    $file=if($daemon -eq 'namenode'){'06-hadoop11-nn.log'}else{'07-hadoop11-rm.log'}
+    $record=Get-Content "tutorial/evidence/$file" -Raw
+    Assert-Lab ($record -match "(?s)BEFORE hadoop11 active -> hadoop12 standby.*kill -KILL.*AUTOMATIC hadoop12 active.*PASS $daemon hadoop11 standby hadoop12 active") "$daemon failover"
+}
+$events=Get-Content tutorial/evidence/09-hadoop12-events.log -Raw
+Assert-Lab ($events -match '(?s)Fencing successful.*Successfully transitioned NameNode.*to active state.*Transitioned to active state') 'Controller logs'
+foreach($file in '05-hadoop11-verify.log','08-hadoop11-read.log'){
+    $r=Get-Content "tutorial/evidence/$file" -Raw
+    Assert-Lab ($r -match "hadoop\s+3\s+hdfs\s+2\s+yarn\s+1" -and $r -match '(?m)^PASS\s*$') $file
+}
 if(Test-Path .git){
     $tracked=git ls-files
     if($LASTEXITCODE){throw 'Unable to inspect repository'}

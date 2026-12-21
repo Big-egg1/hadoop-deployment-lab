@@ -2,7 +2,7 @@
 $ErrorActionPreference='Stop'
 Set-Location "$PSScriptRoot/.."
 $body=(ConvertFrom-Markdown -Path report/技术报告.md).Html
-$body=[regex]::Replace($body,'<p><img src="(\.\./evidence/[a-zA-Z0-9/-]+\.png)" alt="([^"]+)" /></p>',{
+$body=[regex]::Replace($body,'<p><img src="(\.\./(?:tutorial/)?evidence/[a-zA-Z0-9/-]+\.png)" alt="([^"]+)" /></p>',{
     param($m)
     $src=$m.Groups[1].Value
     $alt=$m.Groups[2].Value

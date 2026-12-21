@@ -2,9 +2,43 @@
 
 [技术报告](report/技术报告.md) · [离线阅读版](report/技术报告.html) · [过程证据](evidence/) · [集群配置](conf/) · [控制脚本](lab.ps1)
 
-直接双击 `report/技术报告.html` 可离线查看图文。课程要求的正式报告是同目录下的 Markdown 文件，交付时保留同级 evidence 目录。使用 PowerShell 7.4 以上执行 `./tests/audit.ps1` 可离线核对配置、作业输出、故障恢复记录及报告插图。如改动 Markdown，运行 `./scripts/report.ps1` 更新阅读版。
+直接双击 `report/技术报告.html` 可离线查看图文。课程要求的正式报告是同目录下的 Markdown 文件，交付时保留 evidence 与 tutorial 两个目录。使用 PowerShell 7.4 以上执行 `./tests/audit.ps1` 可离线核对配置、作业输出、故障恢复记录及报告插图。如改动 Markdown，运行 `./scripts/report.ps1` 更新阅读版。
 
-在一台 Windows 电脑上运行 QEMU 和 Alpine Linux。用 Linux 网络、主机名、进程和挂载命名空间创建三个容器节点，各自运行 OpenSSH、DataNode、NodeManager。Hadoop 以普通用户 `hadoop` 运行。三节点共享客户机内核、时钟和只供读取的程序文件，块存储分目录隔离。该实验可以验证进程和节点故障，不能承受宿主机关机。未使用 Docker、Ambari 或双 NameNode HA。
+## 按课程视频搭建的高可用版
+
+[教程版入口](tutorial.ps1) · [高可用配置](tutorial/conf/) · [运行证据](tutorial/evidence/) · [故障影响与恢复](tutorial/复现实验.md)
+
+对应老师提供的[哔哩哔哩教程](https://www.bilibili.com/video/BV1q5YkzUELS/)，详见报告第 07 节。使用 Hadoop 3.1.4、OpenJDK 8u452、ZooKeeper 3.4.6 和 psmisc。三个 Linux 容器为 hadoop11、hadoop12、hadoop13。两套 HA 服务初始均由 hadoop11 主用，故障后均切换至 hadoop12。初始选举结果可能不同，以实际输出为准。
+
+在下文列出的 Windows 环境中，用 PowerShell 7.4 以上从项目根目录运行。两版共用本机 SSH 端口 22391，必须分开启动。使用全新内存客户机，**stop 会丢弃本次客户机内的数据**。请先保存需要留存的结果。旧版本依赖只适合隔离的课程实验。
+
+```powershell
+./tutorial.ps1 prepare
+./tutorial.ps1 boot
+./tutorial.ps1 deploy
+./tutorial.ps1 start
+./tutorial.ps1 inspect
+./tutorial.ps1 verify
+```
+
+prepare 校验并组装课程版镜像。deploy 生成 ZooKeeper 的 myid、启动三个实例并初始化 ZKFC。start 依次启动 JournalNode、NameNode、DataNode、ZKFC，首次引导备用节点，然后启动两台 RM 和三台 NM。启动后等待双主备以及三个工作节点上线，可能耗时数分钟。inspect 检查进程和 Watch 回调。verify 提交 WordCount 并核对三副本。更换节点时改 [tutorial/conf/hosts](tutorial/conf/hosts)，保持三个主机名与 IP 唯一，按 11、12、13 的角色顺序排列。变更拓扑须启动新客户机。
+
+另开窗口执行 `./tutorial.ps1 web`。本机访问 [nn1](http://127.0.0.1:29871/dfshealth.html)、[nn2](http://127.0.0.1:29872/dfshealth.html)、[rm1](http://127.0.0.1:28081/cluster)、[rm2](http://127.0.0.1:28082/cluster)。查看 YARN 作业时选当前 Active 地址。Ctrl+C 停止转发。
+
+仅在 verify 返回 PASS 且没有其他作业运行时依次演练。nn 和 rm 各终止一个当前活动进程，核对接管和恢复。read 通过逻辑地址读回同一结果，执行 diff，再创建并列出新文件。用 state 查看最终角色。首次运行与复测会产生不同的 ID。
+
+```powershell
+./tutorial.ps1 nn
+./tutorial.ps1 rm
+./tutorial.ps1 read
+./tutorial.ps1 state
+```
+
+要保存本次复测回显，可在命令尾部加 `2>&1 | Tee-Object .local/本次验证.log`，为每项指定不同文件名。用 `./tutorial.ps1 shell` 进入控制机，按角色检查 /nodes/主机名/data/logs。若只看到两个 NM，先等待失联节点重新注册，ready.sh 会轮询。若 ZKFC 未接管，请核对 ZooKeeper 多数派、两台 NN 间 SSH 免密和 8020 端口。不要强制提升备用机。结束后执行 `./tutorial.ps1 stop`。要复核基础版请按下一节重建。
+
+## 基础版与三副本演练
+
+在一台 Windows 电脑上运行 QEMU 和 Alpine Linux。用 Linux 网络、主机名、进程和挂载命名空间创建三个容器节点，各自运行 OpenSSH、DataNode、NodeManager。Hadoop 以普通用户 `hadoop` 运行。三节点共享客户机内核、时钟和只供读取的程序文件，块存储分目录隔离。该实验可以验证进程和节点故障，不能承受宿主机关机。这一版用于单 NameNode 基础验证，另有上面的双 NameNode 版。
 
 |节点|地址|附加角色|查看入口（启动转发后）|
 |---|---|---|---|
@@ -12,7 +46,7 @@
 |hadoop02|10.77.0.12|SecondaryNameNode|[检查点](http://127.0.0.1:29868/)|
 |hadoop03|10.77.0.13|ResourceManager|[YARN](http://127.0.0.1:28088/cluster)|
 
-## Windows 复现
+### 基础版 Windows 复现
 
 使用 Windows x64、PowerShell 7.4 以上、Git for Windows（含 usr/bin/ssh.exe）、OpenSSH 的 ssh-keygen、Node.js 22 以上、系统 tar 和 curl。首次解包使用默认安装路径的 Bandizip 控制台。建议物理内存 16 GB，预留 8 GB 可用内存与 5 GB 磁盘。客户机采用 TCG 软件模拟，分配 4 核、6500 MiB。基础软件为 Alpine 3.21、OpenJDK 11.0.30 和 Apache Hadoop 3.3.6。
 
@@ -53,6 +87,6 @@ checkpoint 强制合并 edits。drill 只暂停第三台的 DataNode，确认 3�
 
 ## 依据与交付
 
-参考 [Apache 集群配置文档](https://hadoop.apache.org/docs/r3.3.6/hadoop-project-dist/hadoop-common/ClusterSetup.html)、[HDFS 命令](https://hadoop.apache.org/docs/r3.3.6/hadoop-project-dist/hadoop-hdfs/HDFSCommands.html)、[MapReduce 教程](https://hadoop.apache.org/docs/r3.3.6/hadoop-mapreduce-client/hadoop-mapreduce-client-core/MapReduceTutorial.html)。WordCount 来自 Hadoop 官方示例 JAR。依赖来自 [Apache 发布归档](https://archive.apache.org/dist/hadoop/common/hadoop-3.3.6/)、[华为云镜像](https://mirrors.huaweicloud.com/apache/hadoop/common/hadoop-3.3.6/)、[Alpine](https://dl-cdn.alpinelinux.org/alpine/v3.21/) 与 [QEMU Windows 发行站](https://qemu.weilnetz.de/w64/)。课程截图列出的[教学视频](https://www.bilibili.com/video/BV1q5YkzUELS/)仅作课程资料索引。脚本和报告由 Codex 辅助编写，证据来自本机实验。日志截图通过 scripts/logview.cjs 选取原始行并保留行号，Web 截图来自实际服务。
+参考 [Apache 集群配置文档](https://hadoop.apache.org/docs/r3.3.6/hadoop-project-dist/hadoop-common/ClusterSetup.html)、[HDFS 命令](https://hadoop.apache.org/docs/r3.3.6/hadoop-project-dist/hadoop-hdfs/HDFSCommands.html)、[MapReduce 教程](https://hadoop.apache.org/docs/r3.3.6/hadoop-mapreduce-client/hadoop-mapreduce-client-core/MapReduceTutorial.html)。WordCount 来自 Hadoop 官方示例 JAR。依赖来自 [Apache 发布归档](https://archive.apache.org/dist/hadoop/common/hadoop-3.3.6/)、[华为云镜像](https://mirrors.huaweicloud.com/apache/hadoop/common/hadoop-3.3.6/)、[Alpine](https://dl-cdn.alpinelinux.org/alpine/v3.21/) 与 [QEMU Windows 发行站](https://qemu.weilnetz.de/w64/)。课程截图列出的[教学视频](https://www.bilibili.com/video/BV1q5YkzUELS/)的关键帧用于核对教程版节点、配置及操作，原视频未分发。旧版依赖来自 [Apache ZooKeeper 归档](https://archive.apache.org/dist/zookeeper/zookeeper-3.4.6/) 和 [Hadoop 3.1.4 归档](https://archive.apache.org/dist/hadoop/common/hadoop-3.1.4/)。脚本和报告由 Codex 辅助编写，证据来自本机实验。日志截图通过 scripts/logview.cjs 选取原始行并保留行号，Web 截图来自实际服务。
 
 本仓库只在本地保存。提交前请按课程要求独立复现、核对报告并补充个人说明。上传 Git 后核实教师能访问，私有仓库需按课程通知向 `nicezack` 授予只读权限。不要上传整个工作目录，使用 Git 跟踪文件。Git 备份可用 `git clone hadoop-lab.bundle hadoop-lab` 恢复。

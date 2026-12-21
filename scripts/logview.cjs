@@ -13,12 +13,25 @@ const plans=[
  ['04-ops/04b-', '04b-hadoop03-drill', /bash scripts\/ctl.*(daemon|fsck|dfs -put)|^hadoop0|UTC|Live_repl=\d  \[|"NumLiveDataNodes" :|^PASS/],
  ['04-ops/04c-', '04c-hadoop01-image', /bash scripts\/ctl|^hadoop0|UTC|edits_inprogress|fsimage_\d+$|Safe mode|Save namespace|Rejecting a fsimage/]
 ]
+const tutorial=process.argv.includes('--tutorial')
+const base=tutorial?'tutorial/evidence/':'evidence/'
+const course=[
+ ['./01-hadoop11','01-hadoop11-cluster',/^(lab |hadoop|Mon |\d+ |192\.|openjdk)/],
+ ['./01-hadoop12','01-hadoop12-quorum',/./],
+ ['./02-hadoop13','02-hadoop13-client',/UTC|^hadoop13|CONNECTED|NodeDataChanged|^\[zookeeper|^Created|^before|^after|^hadoop-ha|^\[ActiveBread|^\[yarn-cluster/],
+ ['./03-hadoop12','03-hadoop12-bootstrap',/^\+ bash scripts\/ctl|^Formatting using clusterid|successfully formatted|Found nn:|Downloaded file fsimage|^HDFS_STARTED/],
+ ['./05-hadoop11','05-hadoop11-wordcount',/^\+ hadoop11 \$ (hostname|hdfs |hadoop jar|cmp|diff)|^hadoop11$|^Mon |Live_repl=3  \[|HEALTHY|Submitted application|completed successfully|map \d+% reduce|^(hadoop|hdfs|yarn)\s+\d|^PASS/],
+ ['./06-hadoop11','06-hadoop11-nn',/^(Mon |hadoop|BEFORE|AUTOMATIC|PASS|namenode PID|\+ bash scripts)/],
+ ['./07-hadoop11','07-hadoop11-rm',/^(Mon |hadoop|BEFORE|AUTOMATIC|PASS|resourcemanager PID|\+ bash scripts)/],
+ ['./08-hadoop11','08-hadoop11-read',/^\+ hadoop11|^hadoop|^hdfs|^yarn|^Mon |^PASS|after-\d+/],
+ ['./09-hadoop12','09-hadoop12-events',/^(\+ |hadoop|Mon )|Trying to make|Successfully transitioned|successfully fenced|Transitioned to active|become active|transition to active|Fencing successful/i]
+]
 const jobs=[]
-for(const [prefix,stem,rx] of plans){
+for(const [prefix,stem,rx] of (tutorial?course:plans)){
  const [dir,start]=prefix.split('/')
- const file=fs.readdirSync('evidence/'+dir).find(f=>f.startsWith(start)&&f.endsWith('.log'))
+ const file=fs.readdirSync(base+dir).find(f=>f.startsWith(start)&&f.endsWith('.log'))
  if(!file)continue
- const rows=fs.readFileSync('evidence/'+dir+'/'+file,'utf8').split(/\r?\n/).map((line,i)=>({line,n:i+1})).filter(x=>x.line&&rx.test(x.line))
+ const rows=fs.readFileSync(base+dir+'/'+file,'utf8').split(/\r?\n/).map((line,i)=>({line,n:i+1})).filter(x=>x.line&&rx.test(x.line))
  const content=rows.map(({line,n})=>'<div><i>'+n+'</i><code class="'+(/^(lab |\+)/.test(line)?'cmd':'')+'">'+escape(line)+'</code></div>').join('')
  const html='<!doctype html><meta charset=utf-8><style>*{box-sizing:border-box}body{background:#101d2b;color:#e7eef5;margin:24px;font:17px/25px Consolas,monospace}header{border-bottom:1px solid #415565;padding-bottom:12px;margin-bottom:14px;color:#a7c1d7}div{display:flex}i{min-width:58px;color:#7491a9;font-style:normal}code{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4}.cmd{color:#6fe0c7}</style><header>'+escape(file)+' &nbsp; / &nbsp; selected log lines &nbsp; / &nbsp; UTC</header>'+content
  const p=path.resolve('.local',stem+'.html')
