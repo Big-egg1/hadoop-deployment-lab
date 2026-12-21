@@ -1,0 +1,83 @@
+hadoop13
+Mon Dec 21 07:28:06 UTC 2026
+Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=2 -XX:+UseSerialGC -Xss512k
+Connecting to localhost:2181
+2026-12-21 07:28:10,728 [myid:] - INFO  [main:Environment@100] - Client environment:zookeeper.version=3.4.6-1569965, built on 02/20/2014 09:09 GMT
+2026-12-21 07:28:10,819 [myid:] - INFO  [main:Environment@100] - Client environment:host.name=hadoop13
+2026-12-21 07:28:10,820 [myid:] - INFO  [main:Environment@100] - Client environment:java.version=1.8.0_452
+2026-12-21 07:28:10,880 [myid:] - INFO  [main:Environment@100] - Client environment:java.vendor=IcedTea
+2026-12-21 07:28:10,881 [myid:] - INFO  [main:Environment@100] - Client environment:java.home=/usr/lib/jvm/java-1.8-openjdk/jre
+2026-12-21 07:28:10,882 [myid:] - INFO  [main:Environment@100] - Client environment:java.class.path=/opt/installs/zookeeper3.4.6/bin/../build/classes:/opt/installs/zookeeper3.4.6/bin/../build/lib/*.jar:/opt/installs/zookeeper3.4.6/bin/../lib/slf4j-log4j12-1.6.1.jar:/opt/installs/zookeeper3.4.6/bin/../lib/slf4j-api-1.6.1.jar:/opt/installs/zookeeper3.4.6/bin/../lib/netty-3.7.0.Final.jar:/opt/installs/zookeeper3.4.6/bin/../lib/log4j-1.2.16.jar:/opt/installs/zookeeper3.4.6/bin/../lib/jline-0.9.94.jar:/opt/installs/zookeeper3.4.6/bin/../zookeeper-3.4.6.jar:/opt/installs/zookeeper3.4.6/bin/../src/java/lib/*.jar:/opt/installs/zookeeper3.4.6/bin/../conf:
+2026-12-21 07:28:10,883 [myid:] - INFO  [main:Environment@100] - Client environment:java.library.path=/usr/lib/jvm/java-1.8-openjdk/jre/lib/amd64/server:/usr/lib/jvm/java-1.8-openjdk/jre/lib/amd64:/usr/lib/jvm/java-1.8-openjdk/jre/../lib/amd64:/usr/java/packages/lib/amd64:/usr/lib64:/lib64:/lib:/usr/lib
+2026-12-21 07:28:10,884 [myid:] - INFO  [main:Environment@100] - Client environment:java.io.tmpdir=/tmp
+2026-12-21 07:28:10,885 [myid:] - INFO  [main:Environment@100] - Client environment:java.compiler=<NA>
+2026-12-21 07:28:10,886 [myid:] - INFO  [main:Environment@100] - Client environment:os.name=Linux
+2026-12-21 07:28:10,886 [myid:] - INFO  [main:Environment@100] - Client environment:os.arch=amd64
+2026-12-21 07:28:10,887 [myid:] - INFO  [main:Environment@100] - Client environment:os.version=6.12.120-0-virt
+2026-12-21 07:28:10,888 [myid:] - INFO  [main:Environment@100] - Client environment:user.name=hadoop
+2026-12-21 07:28:10,889 [myid:] - INFO  [main:Environment@100] - Client environment:user.home=/home/hadoop
+2026-12-21 07:28:10,895 [myid:] - INFO  [main:Environment@100] - Client environment:user.dir=/data/logs
+2026-12-21 07:28:10,925 [myid:] - INFO  [main:ZooKeeper@438] - Initiating client connection, connectString=localhost:2181 sessionTimeout=30000 watcher=org.apache.zookeeper.ZooKeeperMain$MyWatcher@5ce65a89
+Welcome to ZooKeeper!
+2026-12-21 07:28:11,577 [myid:] - INFO  [main-SendThread(localhost:2181):ClientCnxn$SendThread@975] - Opening socket connection to server localhost/127.0.0.1:2181. Will not attempt to authenticate using SASL (unknown error)
+JLine support is enabled
+2026-12-21 07:28:13,502 [myid:] - INFO  [main-SendThread(localhost:2181):ClientCnxn$SendThread@852] - Socket connection established to localhost/127.0.0.1:2181, initiating session
+2026-12-21 07:28:13,793 [myid:] - INFO  [main-SendThread(localhost:2181):ClientCnxn$SendThread@1235] - Session establishment complete on server localhost/127.0.0.1:2181, sessionid = 0xda2977c46e40003, negotiated timeout = 30000
+
+WATCHER::
+
+WatchedEvent state:SyncConnected type:None path:null
+[zk: localhost:2181(CONNECTED) 0] ls /
+[zookeeper, yarn-leader-election, hadoop-ha, rmstore]
+[zk: localhost:2181(CONNECTED) 1] create /course-1797838086 before
+Created /course-1797838086
+[zk: localhost:2181(CONNECTED) 2] get /course-1797838086 watch
+before
+cZxid = 0x10000002c
+ctime = Mon Dec 21 07:28:14 GMT 2026
+mZxid = 0x10000002c
+mtime = Mon Dec 21 07:28:14 GMT 2026
+pZxid = 0x10000002c
+cversion = 0
+dataVersion = 0
+aclVersion = 0
+ephemeralOwner = 0x0
+dataLength = 6
+numChildren = 0
+[zk: localhost:2181(CONNECTED) 3] set /course-1797838086 after
+
+WATCHER::
+
+WatchedEvent state:SyncConnected type:NodeDataChanged path:/course-1797838086
+cZxid = 0x10000002c
+ctime = Mon Dec 21 07:28:14 GMT 2026
+mZxid = 0x10000002d
+mtime = Mon Dec 21 07:28:14 GMT 2026
+pZxid = 0x10000002c
+[zk: localhost:2181(CONNECTED) 4] get /course-1797838086
+cversion = 0
+dataVersion = 1
+aclVersion = 0
+ephemeralOwner = 0x0
+dataLength = 5
+numChildren = 0
+after
+cZxid = 0x10000002c
+ctime = Mon Dec 21 07:28:14 GMT 2026
+mZxid = 0x10000002d[zk: localhost:2181(CONNECTED) 5] ls /
+mtime = Mon Dec 21 07:28:14 GMT 2026
+pZxid = 0x10000002c
+cversion = 0
+dataVersion = 1
+aclVersion = 0
+ephemeralOwner = 0x0
+dataLength = 5
+numChildren = 0
+hadoop-ha/hdfs-cluster
+[ActiveBreadCrumb, ActiveStandbyElectorLock]
+[zk: localhost:2181(CONNECTED) 6] ls /yarn-leader-election
+[yarn-cluster]
+[zk: localhost:2181(CONNECTED) 7] quit
+Quitting...
+2026-12-21 07:28:14,893 [myid:] - INFO  [main:ZooKeeper@684] - Session: 0xda2977c46e40003 closed
+2026-12-21 07:28:14,921 [myid:] - INFO  [main-EventThread:ClientCnxn$EventThread@512] - EventThread shut down

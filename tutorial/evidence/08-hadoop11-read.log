@@ -1,0 +1,25 @@
++ hadoop11 $ hostname
+hadoop11
++ hadoop11 $ date -u
+Mon Dec 21 07:35:43 UTC 2026
++ hadoop11 $ hdfs dfs -cat hdfs://hdfs-cluster/tutorial-1797838063-1044/out/part-r-00000
++ hadoop11 $ tee /tmp/tutorial-1797838063-1044/post
+Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=2 -XX:+UseSerialGC -Xss512k
+2026-12-21 07:35:50,433 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+hadoop	3
+hdfs	2
+yarn	1
++ hadoop11 $ diff /tmp/tutorial-1797838063-1044/result /tmp/tutorial-1797838063-1044/post
+++ hadoop11 $ date +%s
++ hadoop11 $ hdfs dfs -touchz /tutorial-1797838063-1044/after-1797838559
+Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=2 -XX:+UseSerialGC -Xss512k
+2026-12-21 07:36:06,068 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
++ hadoop11 $ hdfs dfs -ls /tutorial-1797838063-1044
+Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=2 -XX:+UseSerialGC -Xss512k
+2026-12-21 07:36:22,503 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Found 3 items
+-rw-r--r--   3 hadoop supergroup          0 2026-12-21 07:36 /tutorial-1797838063-1044/after-1797838559
+drwxr-xr-x   - hadoop supergroup          0 2026-12-21 07:31 /tutorial-1797838063-1044/out
+-rw-r--r--   3 hadoop supergroup         36 2026-12-21 07:28 /tutorial-1797838063-1044/words.txt
++ hadoop11 $ echo PASS
+PASS

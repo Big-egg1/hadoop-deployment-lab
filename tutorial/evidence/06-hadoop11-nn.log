@@ -1,0 +1,32 @@
+Mon Dec 21 07:33:14 UTC 2026
+hadoop11 namenode active
+hadoop11 resourcemanager active
+hadoop12 namenode standby
+hadoop12 resourcemanager standby
+BEFORE hadoop11 active -> hadoop12 standby
++ trap recover EXIT
++ ctl hadoop11 'set -e; hostname; date -u; pid=$(cat /data/pid/hadoop-hadoop-namenode.pid); test "$pid" -gt 1; grep -aq '\''org.apache.hadoop.hdfs.server.namenode.NameNode'\'' /proc/$pid/cmdline; echo namenode PID=$pid; kill -KILL "$pid"'
++ bash scripts/ctl.sh run hadoop11 'set -e; hostname; date -u; pid=$(cat /data/pid/hadoop-hadoop-namenode.pid); test "$pid" -gt 1; grep -aq '\''org.apache.hadoop.hdfs.server.namenode.NameNode'\'' /proc/$pid/cmdline; echo namenode PID=$pid; kill -KILL "$pid"'
+hadoop11
+Mon Dec 21 07:33:16 UTC 2026
+namenode PID=319
++ set +x
+AUTOMATIC hadoop12 active
+Mon Dec 21 07:33:29 UTC 2026
+curl: (7) Failed to connect to hadoop11 port 9870 after 5 ms: Could not connect to server
+hadoop11 namenode unavailable
+hadoop11 resourcemanager active
+hadoop12 namenode active
+hadoop12 resourcemanager standby
++ recover
++ ctl hadoop11 'hostname; hdfs --daemon status namenode || hdfs --daemon start namenode'
++ bash scripts/ctl.sh run hadoop11 'hostname; hdfs --daemon status namenode || hdfs --daemon start namenode'
+hadoop11
++ trap - EXIT
++ set +x
+Mon Dec 21 07:34:06 UTC 2026
+hadoop11 namenode standby
+hadoop11 resourcemanager active
+hadoop12 namenode active
+hadoop12 resourcemanager standby
+PASS namenode hadoop11 standby hadoop12 active

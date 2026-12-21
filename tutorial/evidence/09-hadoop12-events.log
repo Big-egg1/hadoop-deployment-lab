@@ -1,0 +1,36 @@
++ bash scripts/ctl.sh run hadoop12 'hostname; date -u; grep -E "Trying to make|Successfully transitioned|Fencing successful|Beginning Service Fencing" /data/logs/*-zkfc-*.log; grep -E "Transitioned to active|Recovering state|Recovering application|_0001.*FINISHED" /data/logs/*-resourcemanager-*.log | tail -10'
+hadoop12
+Mon Dec 21 07:35:02 UTC 2026
+2026-12-21 07:28:27,789 INFO org.apache.hadoop.ha.ZKFailoverController: Successfully transitioned NameNode at hadoop12/192.168.152.12:8020 to standby state
+2026-12-21 07:33:18,947 INFO org.apache.hadoop.ha.NodeFencer: ====== Beginning Service Fencing Process... ======
+2026-12-21 07:33:21,519 INFO org.apache.hadoop.ha.NodeFencer: ====== Fencing successful by method org.apache.hadoop.ha.ShellCommandFencer(/bin/bash /work/scripts/fence.sh) ======
+2026-12-21 07:33:21,560 INFO org.apache.hadoop.ha.ZKFailoverController: Trying to make NameNode at hadoop12/192.168.152.12:8020 active...
+2026-12-21 07:33:29,640 INFO org.apache.hadoop.ha.ZKFailoverController: Successfully transitioned NameNode at hadoop12/192.168.152.12:8020 to active state
+2026-12-21 07:34:32,095 INFO org.apache.hadoop.yarn.server.resourcemanager.RMAppManager$ApplicationSummary: appId=application_1797838016339_0001,name=word count,user=hadoop,queue=default,state=FINISHED,trackingUrl=http://hadoop12:8088/proxy/application_1797838016339_0001/,appMasterHost=N/A,submitTime=1797838171535,startTime=1797838172393,launchTime=1797838180288,finishTime=1797838312305,finalStatus=SUCCEEDED,memorySeconds=140376,vcoreSeconds=204,preemptedMemorySeconds=140376,preemptedVcoreSeconds=204,preemptedAMContainers=0,preemptedNonAMContainers=0,preemptedResources=<memory:0\, vCores:0>,applicationType=MAPREDUCE,resourceSeconds=140376 MB-seconds\, 204 vcore-seconds,preemptedResourceSeconds=140376 MB-seconds\, 204 vcore-seconds,applicationTags=,applicationNodeLabel=,diagnostics=Attempt recovered after RM restart,totalAllocatedContainers=3
+2026-12-21 07:34:32,993 INFO org.apache.hadoop.yarn.server.resourcemanager.ResourceManager: Transitioned to active state
++ bash scripts/ctl.sh run hadoop11 'hostname; date -u; ls -lh /opt/installs/hadoop3.1.4/data/dfs/name/current; ls /opt/installs/journalnode/data/hdfs-cluster/current | tail -12'
+hadoop11
+Mon Dec 21 07:35:04 UTC 2026
+total 1.1M
+-rw-r--r-- 1 hadoop hadoop  217 Dec 21 07:25 VERSION
+-rw-r--r-- 1 hadoop hadoop  750 Dec 21 07:29 edits_0000000000000000001-0000000000000000009
+-rw-r--r-- 1 hadoop hadoop 4.8K Dec 21 07:30 edits_0000000000000000010-0000000000000000059
+-rw-r--r-- 1 hadoop hadoop 1.6K Dec 21 07:31 edits_0000000000000000060-0000000000000000074
+-rw-r--r-- 1 hadoop hadoop 8.3K Dec 21 07:32 edits_0000000000000000075-0000000000000000132
+-rw-r--r-- 1 hadoop hadoop 1.0M Dec 21 07:32 edits_inprogress_0000000000000000133
+-rw-r--r-- 1 hadoop hadoop  393 Dec 21 07:25 fsimage_0000000000000000000
+-rw-r--r-- 1 hadoop hadoop   62 Dec 21 07:25 fsimage_0000000000000000000.md5
+-rw-r--r-- 1 hadoop hadoop 1.8K Dec 21 07:31 fsimage_0000000000000000059
+-rw-r--r-- 1 hadoop hadoop   62 Dec 21 07:31 fsimage_0000000000000000059.md5
+-rw-r--r-- 1 hadoop hadoop    4 Dec 21 07:32 seen_txid
+VERSION
+committed-txid
+edits_0000000000000000001-0000000000000000009
+edits_0000000000000000010-0000000000000000059
+edits_0000000000000000060-0000000000000000074
+edits_0000000000000000075-0000000000000000132
+edits_0000000000000000133-0000000000000000133
+edits_inprogress_0000000000000000134
+last-promised-epoch
+last-writer-epoch
+paxos

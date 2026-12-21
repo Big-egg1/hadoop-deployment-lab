@@ -1,0 +1,10 @@
++ for n in "$master" "$second"
++ bash scripts/ctl.sh run hadoop11 'yarn --daemon status resourcemanager >/dev/null 2>&1 || yarn --daemon start resourcemanager'
++ for n in "$master" "$second"
++ bash scripts/ctl.sh run hadoop12 'yarn --daemon status resourcemanager >/dev/null 2>&1 || yarn --daemon start resourcemanager'
++ for n in "${nodes[@]}"
++ bash scripts/ctl.sh run hadoop11 'yarn --daemon status nodemanager >/dev/null 2>&1 || yarn --daemon start nodemanager'
++ for n in "${nodes[@]}"
++ bash scripts/ctl.sh run hadoop12 'yarn --daemon status nodemanager >/dev/null 2>&1 || yarn --daemon start nodemanager'
++ for n in "${nodes[@]}"
++ bash scripts/ctl.sh run hadoop13 'yarn --daemon status nodemanager >/dev/null 2>&1 || yarn --daemon start nodemanager'

@@ -1,0 +1,32 @@
++ date -u
+Mon Dec 21 07:24:49 UTC 2026
++ cat runtime/zoo.cfg
+tickTime=2000
+initLimit=10
+syncLimit=5
+dataDir=/opt/installs/zookeeper3.4.6/data
+clientPort=2181
+server.11=hadoop11:2888:3888
+server.12=hadoop12:2888:3888
+server.13=hadoop13:2888:3888
++ for n in hadoop11 hadoop12 hadoop13
++ bash scripts/ctl.sh run hadoop11 'hostname; cat /opt/installs/zookeeper3.4.6/data/myid; echo srvr | nc -w 2 localhost 2181 | grep -E "version|Mode"; fuser -V 2>&1 | head -1'
+hadoop11
+11
+Zookeeper version: 3.4.6-1569965, built on 02/20/2014 09:09 GMT
+Mode: follower
+fuser (PSmisc) 23.7
++ for n in hadoop11 hadoop12 hadoop13
++ bash scripts/ctl.sh run hadoop12 'hostname; cat /opt/installs/zookeeper3.4.6/data/myid; echo srvr | nc -w 2 localhost 2181 | grep -E "version|Mode"; fuser -V 2>&1 | head -1'
+hadoop12
+12
+Zookeeper version: 3.4.6-1569965, built on 02/20/2014 09:09 GMT
+Mode: leader
+fuser (PSmisc) 23.7
++ for n in hadoop11 hadoop12 hadoop13
++ bash scripts/ctl.sh run hadoop13 'hostname; cat /opt/installs/zookeeper3.4.6/data/myid; echo srvr | nc -w 2 localhost 2181 | grep -E "version|Mode"; fuser -V 2>&1 | head -1'
+hadoop13
+13
+Zookeeper version: 3.4.6-1569965, built on 02/20/2014 09:09 GMT
+Mode: follower
+fuser (PSmisc) 23.7

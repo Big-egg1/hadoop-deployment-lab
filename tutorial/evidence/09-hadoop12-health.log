@@ -1,0 +1,19 @@
+Mon Dec 21 07:33:13 UTC 2026
+hadoop11 namenode active
+hadoop11 resourcemanager active
+hadoop12 namenode standby
+hadoop12 resourcemanager standby
+PASS 3 DataNodes, 3 NodeManagers
+Mon Dec 21 07:34:07 UTC 2026
+hadoop11 namenode standby
+hadoop11 resourcemanager active
+hadoop12 namenode active
+hadoop12 resourcemanager standby
+PASS 3 DataNodes, 3 NodeManagers
+Mon Dec 21 07:35:38 UTC 2026
+hadoop11 namenode standby
+hadoop11 resourcemanager standby
+hadoop12 namenode active
+hadoop12 resourcemanager active
+PASS 3 DataNodes, 3 NodeManagers
+PASS

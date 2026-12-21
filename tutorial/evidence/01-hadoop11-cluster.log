@@ -1,0 +1,60 @@
+lab $ bash scripts/ctl.sh run hadoop11 'hostname; date -u; ip -br addr; java -version; jps'
+hadoop11
+Mon Dec 21 07:28:43 UTC 2026
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+p0@if5           UP             192.168.152.11/24 fe80::a8fe:63ff:fe51:979e/64 
+Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=2 -XX:+UseSerialGC -Xss512k
+openjdk version "1.8.0_452"
+OpenJDK Runtime Environment (IcedTea 3.35.0) (Alpine 8.452.09-r0)
+OpenJDK 64-Bit Server VM (build 25.452-b09, mixed mode)
+Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=2 -XX:+UseSerialGC -Xss512k
+48 QuorumPeerMain
+1144 DFSck
+556 DataNode
+157 JournalNode
+1182 Jps
+382 ResourceManager
+735 DFSZKFailoverController
+463 NodeManager
+319 NameNode
+lab $ bash scripts/ctl.sh run hadoop12 'hostname; date -u; ip -br addr; java -version; jps'
+hadoop12
+Mon Dec 21 07:28:49 UTC 2026
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+p1@if7           UP             192.168.152.12/24 fe80::d822:13ff:fe04:cb4e/64 
+Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=2 -XX:+UseSerialGC -Xss512k
+openjdk version "1.8.0_452"
+OpenJDK Runtime Environment (IcedTea 3.35.0) (Alpine 8.452.09-r0)
+OpenJDK 64-Bit Server VM (build 25.452-b09, mixed mode)
+Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=2 -XX:+UseSerialGC -Xss512k
+48 QuorumPeerMain
+226 ResourceManager
+739 DFSZKFailoverController
+292 NodeManager
+805 Jps
+374 DataNode
+652 NameNode
+124 JournalNode
+lab $ bash scripts/ctl.sh run hadoop13 'hostname; date -u; ip -br addr; java -version; jps'
+hadoop13
+Mon Dec 21 07:28:56 UTC 2026
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+p2@if9           UP             192.168.152.13/24 fe80::4836:2aff:fe05:d40/64 
+Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=2 -XX:+UseSerialGC -Xss512k
+openjdk version "1.8.0_452"
+OpenJDK Runtime Environment (IcedTea 3.35.0) (Alpine 8.452.09-r0)
+OpenJDK 64-Bit Server VM (build 25.452-b09, mixed mode)
+Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=2 -XX:+UseSerialGC -Xss512k
+48 QuorumPeerMain
+484 Jps
+119 JournalNode
+220 NodeManager
+287 DataNode
+lab $ bash scripts/ctl.sh run hadoop11 'cat /etc/hosts; for n in $(cat runtime/workers); do ssh -o BatchMode=yes $n hostname; done'
+127.0.0.1 localhost lab
+192.168.152.11 hadoop11
+192.168.152.12 hadoop12
+192.168.152.13 hadoop13
+hadoop11
+hadoop12
+hadoop13

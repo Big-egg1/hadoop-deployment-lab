@@ -1,0 +1,32 @@
+Mon Dec 21 07:34:08 UTC 2026
+hadoop11 namenode standby
+hadoop11 resourcemanager active
+hadoop12 namenode active
+hadoop12 resourcemanager standby
+BEFORE hadoop11 active -> hadoop12 standby
++ trap recover EXIT
++ ctl hadoop11 'set -e; hostname; date -u; pid=$(cat /data/pid/hadoop-hadoop-resourcemanager.pid); test "$pid" -gt 1; grep -aq '\''org.apache.hadoop.yarn.server.resourcemanager.ResourceManager'\'' /proc/$pid/cmdline; echo resourcemanager PID=$pid; kill -KILL "$pid"'
++ bash scripts/ctl.sh run hadoop11 'set -e; hostname; date -u; pid=$(cat /data/pid/hadoop-hadoop-resourcemanager.pid); test "$pid" -gt 1; grep -aq '\''org.apache.hadoop.yarn.server.resourcemanager.ResourceManager'\'' /proc/$pid/cmdline; echo resourcemanager PID=$pid; kill -KILL "$pid"'
+hadoop11
+Mon Dec 21 07:34:10 UTC 2026
+resourcemanager PID=382
++ set +x
+AUTOMATIC hadoop12 active
+Mon Dec 21 07:34:34 UTC 2026
+hadoop11 namenode standby
+curl: (7) Failed to connect to hadoop11 port 8088 after 2 ms: Could not connect to server
+hadoop11 resourcemanager unavailable
+hadoop12 namenode active
+hadoop12 resourcemanager active
++ recover
++ ctl hadoop11 'hostname; yarn --daemon status resourcemanager || yarn --daemon start resourcemanager'
++ bash scripts/ctl.sh run hadoop11 'hostname; yarn --daemon status resourcemanager || yarn --daemon start resourcemanager'
+hadoop11
++ trap - EXIT
++ set +x
+Mon Dec 21 07:35:16 UTC 2026
+hadoop11 namenode standby
+hadoop11 resourcemanager standby
+hadoop12 namenode active
+hadoop12 resourcemanager active
+PASS resourcemanager hadoop11 standby hadoop12 active

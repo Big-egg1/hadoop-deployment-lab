@@ -1,0 +1,155 @@
++ hadoop11 $ hostname
+hadoop11
++ hadoop11 $ date -u
+Mon Dec 21 07:27:43 UTC 2026
++ hadoop11 $ cat /tmp/tutorial-1797838063-1044/words.txt
+hadoop hdfs yarn
+hadoop hdfs
+hadoop
++ hadoop11 $ hdfs dfs -put /tmp/tutorial-1797838063-1044 /tutorial-1797838063-1044
+Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=2 -XX:+UseSerialGC -Xss512k
+2026-12-21 07:27:51,346 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
++ hadoop11 $ tee /tmp/tutorial-1797838063-1044/read.txt
++ hadoop11 $ hdfs dfs -cat /tutorial-1797838063-1044/words.txt
+Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=2 -XX:+UseSerialGC -Xss512k
+2026-12-21 07:28:20,910 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+hadoop hdfs yarn
+hadoop hdfs
+hadoop
++ hadoop11 $ cmp /tmp/tutorial-1797838063-1044/words.txt /tmp/tutorial-1797838063-1044/read.txt
++ hadoop11 $ tee /tmp/tutorial-1797838063-1044/health
++ hadoop11 $ hdfs fsck /tutorial-1797838063-1044/words.txt -files -blocks -locations
+Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=2 -XX:+UseSerialGC -Xss512k
+2026-12-21 07:28:45,618 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Connecting to namenode via http://hadoop11:9870/fsck?ugi=hadoop&files=1&blocks=1&locations=1&path=%2Ftutorial-1797838063-1044%2Fwords.txt
+FSCK started by hadoop (auth:SIMPLE) from /192.168.152.11 for path /tutorial-1797838063-1044/words.txt at Mon Dec 21 07:28:58 GMT 2026
+
+/tutorial-1797838063-1044/words.txt 36 bytes, replicated: replication=3, 1 block(s):  OK
+0. BP-109575933-192.168.152.11-1797837912904:blk_1073741825_1001 len=36 Live_repl=3  [DatanodeInfoWithStorage[192.168.152.13:9866,DS-c28cf613-3fbf-4126-8ba8-f9dec9de36ac,DISK], DatanodeInfoWithStorage[192.168.152.12:9866,DS-e45861c0-ae4c-4702-acc8-3e6a15b85321,DISK], DatanodeInfoWithStorage[192.168.152.11:9866,DS-cd626ded-a027-466e-8bf5-773a4cea5b7b,DISK]]
+
+
+Status: HEALTHY
+ Number of data-nodes:	3
+ Number of racks:		1
+ Total dirs:			0
+ Total symlinks:		0
+
+Replicated Blocks:
+ Total size:	36 B
+ Total files:	1
+ Total blocks (validated):	1 (avg. block size 36 B)
+ Minimally replicated blocks:	1 (100.0 %)
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	0 (0.0 %)
+ Mis-replicated blocks:		0 (0.0 %)
+ Default replication factor:	3
+ Average block replication:	3.0
+ Missing blocks:		0
+ Corrupt blocks:		0
+ Missing replicas:		0 (0.0 %)
+
+Erasure Coded Block Groups:
+ Total size:	0 B
+ Total files:	0
+ Total block groups (validated):	0
+ Minimally erasure-coded block groups:	0
+ Over-erasure-coded block groups:	0
+ Under-erasure-coded block groups:	0
+ Unsatisfactory placement block groups:	0
+ Average block group size:	0.0
+ Missing block groups:		0
+ Corrupt block groups:		0
+ Missing internal blocks:	0
+FSCK ended at Mon Dec 21 07:28:58 GMT 2026 in 101 milliseconds
+
+
+The filesystem under path '/tutorial-1797838063-1044/words.txt' is HEALTHY
++ hadoop11 $ grep -q Live_repl=3 /tmp/tutorial-1797838063-1044/health
++ hadoop11 $ hadoop jar /opt/installs/hadoop3.1.4/share/hadoop/mapreduce/hadoop-mapreduce-examples-3.1.4.jar wordcount /tutorial-1797838063-1044/words.txt /tutorial-1797838063-1044/out
+Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=2 -XX:+UseSerialGC -Xss512k
+2026-12-21 07:29:10,566 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+2026-12-21 07:29:22,914 INFO mapreduce.JobResourceUploader: Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/hadoop/.staging/job_1797838016339_0001
+2026-12-21 07:29:25,936 INFO input.FileInputFormat: Total input files to process : 1
+2026-12-21 07:29:27,355 INFO mapreduce.JobSubmitter: number of splits:1
+2026-12-21 07:29:28,986 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_1797838016339_0001
+2026-12-21 07:29:29,008 INFO mapreduce.JobSubmitter: Executing with tokens: []
+2026-12-21 07:29:30,999 INFO conf.Configuration: resource-types.xml not found
+2026-12-21 07:29:31,004 INFO resource.ResourceUtils: Unable to find 'resource-types.xml'.
+2026-12-21 07:29:33,599 INFO impl.YarnClientImpl: Submitted application application_1797838016339_0001
+2026-12-21 07:29:34,204 INFO mapreduce.Job: The url to track the job: http://hadoop11:8088/proxy/application_1797838016339_0001/
+2026-12-21 07:29:34,212 INFO mapreduce.Job: Running job: job_1797838016339_0001
+2026-12-21 07:30:43,696 INFO mapreduce.Job: Job job_1797838016339_0001 running in uber mode : false
+2026-12-21 07:30:43,708 INFO mapreduce.Job:  map 0% reduce 0%
+2026-12-21 07:31:18,790 INFO mapreduce.Job:  map 100% reduce 0%
+2026-12-21 07:31:51,763 INFO mapreduce.Job:  map 100% reduce 100%
+2026-12-21 07:31:53,866 INFO mapreduce.Job: Job job_1797838016339_0001 completed successfully
+2026-12-21 07:31:54,470 INFO mapreduce.Job: Counters: 51
+	File System Counters
+		FILE: Number of bytes read=41
+		FILE: Number of bytes written=449651
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=155
+		HDFS: Number of bytes written=23
+		HDFS: Number of read operations=8
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=2
+	Job Counters 
+		Launched map tasks=1
+		Launched reduce tasks=1
+		Data-local map tasks=1
+		Total time spent by all maps in occupied slots (ms)=56398
+		Total time spent by all reduces in occupied slots (ms)=55820
+		Total time spent by all map tasks (ms)=28199
+		Total time spent by all reduce tasks (ms)=27910
+		Total vcore-milliseconds taken by all map tasks=28199
+		Total vcore-milliseconds taken by all reduce tasks=27910
+		Total megabyte-milliseconds taken by all map tasks=14437888
+		Total megabyte-milliseconds taken by all reduce tasks=14289920
+	Map-Reduce Framework
+		Map input records=3
+		Map output records=6
+		Map output bytes=60
+		Map output materialized bytes=41
+		Input split bytes=119
+		Combine input records=6
+		Combine output records=3
+		Reduce input groups=3
+		Reduce shuffle bytes=41
+		Reduce input records=3
+		Reduce output records=3
+		Spilled Records=6
+		Shuffled Maps =1
+		Failed Shuffles=0
+		Merged Map outputs=1
+		GC time elapsed (ms)=411
+		CPU time spent (ms)=0
+		Physical memory (bytes) snapshot=0
+		Virtual memory (bytes) snapshot=3405295616
+		Total committed heap usage (bytes)=202899456
+		Peak Map Virtual memory (bytes)=1702879232
+		Peak Reduce Virtual memory (bytes)=1703452672
+	Shuffle Errors
+		BAD_ID=0
+		CONNECTION=0
+		IO_ERROR=0
+		WRONG_LENGTH=0
+		WRONG_MAP=0
+		WRONG_REDUCE=0
+	File Input Format Counters 
+		Bytes Read=36
+	File Output Format Counters 
+		Bytes Written=23
++ hadoop11 $ hdfs + hadoop11 $ dfs -cat /tutorial-1797838063-1044/out/part-r-00000tee 
+/tmp/tutorial-1797838063-1044/result
+Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=2 -XX:+UseSerialGC -Xss512k
+2026-12-21 07:32:01,642 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+hadoop	3
+hdfs	2
+yarn	1
++ hadoop11 $ printf 'hadoop\t3\nhdfs\t2\nyarn\t1\n'
++ hadoop11 $ diff - /tmp/tutorial-1797838063-1044/result
++ hadoop11 $ printf '%s\n' /tutorial-1797838063-1044
++ hadoop11 $ echo PASS
+PASS
