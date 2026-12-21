@@ -1,0 +1,95 @@
+lab $ bash scripts/ctl.sh run hadoop01 'hostname; cd runtime; sha256sum *-site.xml hadoop-env.sh workers'
+hadoop01
+7c0488de25bcda85fb59fc5fc6ae825dcbebfae66282731caa1a41da7c41442b  core-site.xml
+8f991ac679d465a2efb531dba6884184f23d4c6853e76e59210d658ed22e3fde  hdfs-rbf-site.xml
+305e4c29b041bfaf2fcf7ef7a4558a32c3c1d48800f8062b37ce20d4877e935b  hdfs-site.xml
+d4cb9f2b028ed43d082d175a33adb229102e58bef6bc19a81f16fffc254d59e8  httpfs-site.xml
+7d1b5199c2913721b22785170134743f1d410adb25ae00c08073ee04640705af  kms-site.xml
+e1ee267958f8a81a52638613a82307251857e21b7c3cb04fc27a040445660ea9  mapred-site.xml
+6a75970abd0ee46362715f7d3ea45edacd32e6103e335360f4459f723d8e87bb  yarn-site.xml
+fb6a4a9a222624297bf5fbb47ec3abf36e5b2342f99d4cefe575533a662d5102  hadoop-env.sh
+2cadd9afb2e42f54a193e19a725fe2fec3d3f34cdb2b7076376887a6cf0546fe  workers
+lab $ bash scripts/ctl.sh run hadoop02 'hostname; cd runtime; sha256sum *-site.xml hadoop-env.sh workers'
+hadoop02
+7c0488de25bcda85fb59fc5fc6ae825dcbebfae66282731caa1a41da7c41442b  core-site.xml
+8f991ac679d465a2efb531dba6884184f23d4c6853e76e59210d658ed22e3fde  hdfs-rbf-site.xml
+305e4c29b041bfaf2fcf7ef7a4558a32c3c1d48800f8062b37ce20d4877e935b  hdfs-site.xml
+d4cb9f2b028ed43d082d175a33adb229102e58bef6bc19a81f16fffc254d59e8  httpfs-site.xml
+7d1b5199c2913721b22785170134743f1d410adb25ae00c08073ee04640705af  kms-site.xml
+e1ee267958f8a81a52638613a82307251857e21b7c3cb04fc27a040445660ea9  mapred-site.xml
+6a75970abd0ee46362715f7d3ea45edacd32e6103e335360f4459f723d8e87bb  yarn-site.xml
+fb6a4a9a222624297bf5fbb47ec3abf36e5b2342f99d4cefe575533a662d5102  hadoop-env.sh
+2cadd9afb2e42f54a193e19a725fe2fec3d3f34cdb2b7076376887a6cf0546fe  workers
+lab $ bash scripts/ctl.sh run hadoop03 'hostname; cd runtime; sha256sum *-site.xml hadoop-env.sh workers'
+hadoop03
+7c0488de25bcda85fb59fc5fc6ae825dcbebfae66282731caa1a41da7c41442b  core-site.xml
+8f991ac679d465a2efb531dba6884184f23d4c6853e76e59210d658ed22e3fde  hdfs-rbf-site.xml
+305e4c29b041bfaf2fcf7ef7a4558a32c3c1d48800f8062b37ce20d4877e935b  hdfs-site.xml
+d4cb9f2b028ed43d082d175a33adb229102e58bef6bc19a81f16fffc254d59e8  httpfs-site.xml
+7d1b5199c2913721b22785170134743f1d410adb25ae00c08073ee04640705af  kms-site.xml
+e1ee267958f8a81a52638613a82307251857e21b7c3cb04fc27a040445660ea9  mapred-site.xml
+6a75970abd0ee46362715f7d3ea45edacd32e6103e335360f4459f723d8e87bb  yarn-site.xml
+fb6a4a9a222624297bf5fbb47ec3abf36e5b2342f99d4cefe575533a662d5102  hadoop-env.sh
+2cadd9afb2e42f54a193e19a725fe2fec3d3f34cdb2b7076376887a6cf0546fe  workers
+lab $ bash scripts/ctl.sh run hadoop01 'hostname; cd runtime; cat workers hadoop-env.sh core-site.xml hdfs-site.xml mapred-site.xml yarn-site.xml'
+hadoop01
+hadoop01
+hadoop02
+hadoop03
+export JAVA_HOME=/usr/lib/jvm/java-11-openjdk
+export HADOOP_HOME=/opt/hadoop
+export HADOOP_CONF_DIR=/work/runtime
+export HADOOP_COMMON_HOME=$HADOOP_HOME HADOOP_HDFS_HOME=$HADOOP_HOME
+export HADOOP_YARN_HOME=$HADOOP_HOME HADOOP_MAPRED_HOME=$HADOOP_HOME
+export HADOOP_LOG_DIR=/data/logs HADOOP_PID_DIR=/data/pid
+export HADOOP_HEAPSIZE_MAX=320
+export JAVA_TOOL_OPTIONS="-XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=2 -XX:+UseSerialGC -Xss512k"
+export PATH=$JAVA_HOME/bin:$HADOOP_HOME/bin:$HADOOP_HOME/sbin:$PATH
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+  <property><name>fs.defaultFS</name><value>hdfs://hadoop01:9000</value></property>
+  <property><name>hadoop.tmp.dir</name><value>/data/tmp</value></property>
+  <property><name>io.file.buffer.size</name><value>65536</value></property>
+</configuration>
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+  <property><name>dfs.replication</name><value>3</value></property>
+  <property><name>dfs.namenode.name.dir</name><value>file:///data/name</value></property>
+  <property><name>dfs.datanode.data.dir</name><value>file:///data/blocks</value></property>
+  <property><name>dfs.namenode.checkpoint.dir</name><value>file:///data/checkpoint</value></property>
+  <property><name>dfs.namenode.http-address</name><value>hadoop01:9870</value></property>
+  <property><name>dfs.namenode.secondary.http-address</name><value>hadoop02:9868</value></property>
+  <property><name>dfs.namenode.checkpoint.period</name><value>3600</value></property>
+  <property><name>dfs.heartbeat.interval</name><value>3</value></property>
+  <property><name>dfs.namenode.heartbeat.recheck-interval</name><value>15000</value></property>
+  <property><name>dfs.namenode.safemode.extension</name><value>5000</value></property>
+  <property><name>dfs.namenode.datanode.registration.ip-hostname-check</name><value>false</value></property>
+</configuration>
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+  <property><name>mapreduce.framework.name</name><value>yarn</value></property>
+  <property><name>mapreduce.application.classpath</name><value>$HADOOP_MAPRED_HOME/share/hadoop/mapreduce/*,$HADOOP_MAPRED_HOME/share/hadoop/mapreduce/lib/*</value></property>
+  <property><name>yarn.app.mapreduce.am.resource.mb</name><value>768</value></property>
+  <property><name>yarn.app.mapreduce.am.command-opts</name><value>-Xmx384m</value></property>
+  <property><name>mapreduce.map.memory.mb</name><value>512</value></property>
+  <property><name>mapreduce.map.java.opts</name><value>-Xmx256m</value></property>
+  <property><name>mapreduce.reduce.memory.mb</name><value>512</value></property>
+  <property><name>mapreduce.reduce.java.opts</name><value>-Xmx256m</value></property>
+  <property><name>mapreduce.task.io.sort.mb</name><value>32</value></property>
+  <property><name>mapreduce.job.reduces</name><value>1</value></property>
+</configuration>
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+  <property><name>yarn.resourcemanager.hostname</name><value>hadoop03</value></property>
+  <property><name>yarn.nodemanager.aux-services</name><value>mapreduce_shuffle</value></property>
+  <property><name>yarn.nodemanager.resource.memory-mb</name><value>1536</value></property>
+  <property><name>yarn.nodemanager.resource.cpu-vcores</name><value>2</value></property>
+  <property><name>yarn.scheduler.minimum-allocation-mb</name><value>256</value></property>
+  <property><name>yarn.scheduler.maximum-allocation-mb</name><value>1536</value></property>
+  <property><name>yarn.nodemanager.vmem-check-enabled</name><value>false</value></property>
+  <property><name>yarn.nodemanager.local-dirs</name><value>/data/yarn/local</value></property>
+  <property><name>yarn.nodemanager.log-dirs</name><value>/data/yarn/log</value></property>
+  <property><name>yarn.nodemanager.env-whitelist</name><value>JAVA_HOME,HADOOP_HOME,HADOOP_COMMON_HOME,HADOOP_HDFS_HOME,HADOOP_CONF_DIR,HADOOP_YARN_HOME,HADOOP_MAPRED_HOME,PATH,LANG,JAVA_TOOL_OPTIONS</value></property>
+  <property><name>yarn.nodemanager.disk-health-checker.min-free-space-per-disk-mb</name><value>64</value></property>
+  <property><name>yarn.resourcemanager.nm.liveness-monitor.expiry-interval-ms</name><value>600000</value></property>
+</configuration>

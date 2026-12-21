@@ -1,0 +1,214 @@
+HDFS and YARN both report three live nodes
++ hadoop01 $ hostname
+hadoop01
++ hadoop01 $ date -u
+Sun Dec 20 13:38:38 UTC 2026
++ hadoop01 $ cat /tmp/lab-1797773918-513/words.txt
+hadoop hdfs yarn
+hadoop hdfs
+hadoop
++ hadoop01 $ hdfs dfs -put /tmp/lab-1797773918-513 /lab-1797773918-513
+Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=2 -XX:+UseSerialGC -Xss512k
+2026-12-20 13:38:49,261 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
++ hadoop01 $ hdfs dfs -cat /lab-1797773918-513/words.txt
++ hadoop01 $ tee /tmp/lab-1797773918-513/read.txt
+Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=2 -XX:+UseSerialGC -Xss512k
+2026-12-20 13:39:13,990 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+hadoop hdfs yarn
+hadoop hdfs
+hadoop
++ hadoop01 $ cmp /tmp/lab-1797773918-513/words.txt /tmp/lab-1797773918-513/read.txt
++ hadoop01 $ hdfs fsck /lab-1797773918-513/words.txt -files -blocks -locations
++ hadoop01 $ tee /tmp/lab-1797773918-513/health
+Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=2 -XX:+UseSerialGC -Xss512k
+2026-12-20 13:39:37,480 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Connecting to namenode via http://hadoop01:9870/fsck?ugi=hadoop&files=1&blocks=1&locations=1&path=%2Flab-1797773918-513%2Fwords.txt
+FSCK started by hadoop (auth:SIMPLE) from /10.77.0.11 for path /lab-1797773918-513/words.txt at Sun Dec 20 13:39:46 GMT 2026
+
+/lab-1797773918-513/words.txt 36 bytes, replicated: replication=3, 1 block(s):  OK
+0. BP-1173904488-10.77.0.11-1797773758879:blk_1073741825_1001 len=36 Live_repl=3  [DatanodeInfoWithStorage[10.77.0.13:9866,DS-a6bd4143-05c8-4240-9a6c-07505d80e8a1,DISK], DatanodeInfoWithStorage[10.77.0.11:9866,DS-5e0caec6-6531-4d02-a031-03d16b5b4209,DISK], DatanodeInfoWithStorage[10.77.0.12:9866,DS-bf616967-adea-401d-ae50-55704b26baa2,DISK]]
+
+
+Status: HEALTHY
+ Number of data-nodes:	3
+ Number of racks:		1
+ Total dirs:			0
+ Total symlinks:		0
+
+Replicated Blocks:
+ Total size:	36 B
+ Total files:	1
+ Total blocks (validated):	1 (avg. block size 36 B)
+ Minimally replicated blocks:	1 (100.0 %)
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	0 (0.0 %)
+ Mis-replicated blocks:		0 (0.0 %)
+ Default replication factor:	3
+ Average block replication:	3.0
+ Missing blocks:		0
+ Corrupt blocks:		0
+ Missing replicas:		0 (0.0 %)
+ Blocks queued for replication:	0
+
+Erasure Coded Block Groups:
+ Total size:	0 B
+ Total files:	0
+ Total block groups (validated):	0
+ Minimally erasure-coded block groups:	0
+ Over-erasure-coded block groups:	0
+ Under-erasure-coded block groups:	0
+ Unsatisfactory placement block groups:	0
+ Average block group size:	0.0
+ Missing block groups:		0
+ Corrupt block groups:		0
+ Missing internal blocks:	0
+ Blocks queued for replication:	0
+FSCK ended at Sun Dec 20 13:39:46 GMT 2026 in 93 milliseconds
+
+
+The filesystem under path '/lab-1797773918-513/words.txt' is HEALTHY
++ hadoop01 $ grep -q Live_repl=3 /tmp/lab-1797773918-513/health
++ hadoop01 $ hadoop jar /opt/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-examples-3.3.6.jar wordcount /lab-1797773918-513/words.txt /lab-1797773918-513/out
+Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=2 -XX:+UseSerialGC -Xss512k
+2026-12-20 13:39:57,160 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+2026-12-20 13:40:06,196 INFO client.DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at hadoop03/10.77.0.13:8032
+2026-12-20 13:40:11,312 INFO mapreduce.JobResourceUploader: Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/hadoop/.staging/job_1797773874039_0001
+2026-12-20 13:40:15,927 INFO input.FileInputFormat: Total input files to process : 1
+2026-12-20 13:40:17,194 INFO mapreduce.JobSubmitter: number of splits:1
+2026-12-20 13:40:19,987 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_1797773874039_0001
+2026-12-20 13:40:19,991 INFO mapreduce.JobSubmitter: Executing with tokens: []
+2026-12-20 13:40:22,595 INFO conf.Configuration: resource-types.xml not found
+2026-12-20 13:40:22,600 INFO resource.ResourceUtils: Unable to find 'resource-types.xml'.
+2026-12-20 13:40:26,405 INFO impl.YarnClientImpl: Submitted application application_1797773874039_0001
+2026-12-20 13:40:27,047 INFO mapreduce.Job: The url to track the job: http://hadoop03:8088/proxy/application_1797773874039_0001/
+2026-12-20 13:40:27,062 INFO mapreduce.Job: Running job: job_1797773874039_0001
+2026-12-20 13:41:18,862 INFO mapreduce.Job: Job job_1797773874039_0001 running in uber mode : false
+2026-12-20 13:41:18,888 INFO mapreduce.Job:  map 0% reduce 0%
+2026-12-20 13:41:19,121 INFO mapreduce.Job: Job job_1797773874039_0001 failed with state FAILED due to: Application application_1797773874039_0001 failed 2 times due to AM Container for appattempt_1797773874039_0001_000002 exited with  exitCode: 1
+Failing this attempt.Diagnostics: [2026-12-20 13:41:17.141]Exception from container-launch.
+Container id: container_1797773874039_0001_02_000001
+Exit code: 1
+
+[2026-12-20 13:41:17.553]Container exited with a non-zero exit code 1. Error file: prelaunch.err.
+Last 4096 bytes of prelaunch.err :
+find: unrecognized: -ls
+BusyBox v1.37.0 (2026-12-01 09:53:54 UTC) multi-call binary.
+
+Usage: find [-HL] [PATH]... [OPTIONS] [ACTIONS]
+
+Search for files and perform actions on them.
+First failed action stops processing of current file.
+Defaults: PATH is current directory, action is '-print'
+
+	-L,-follow	Follow symlinks
+	-H		...on command line only
+	-xdev		Don't descend directories on other filesystems
+	-maxdepth N	Descend at most N levels. -maxdepth 0 applies
+			actions to command line arguments only
+	-mindepth N	Don't act on first N levels
+	-depth		Act on directory *after* traversing it
+
+Actions:
+	( ACTIONS )	Group actions for -o / -a
+	! ACT		Invert ACT's success/failure
+	ACT1 [-a] ACT2	If ACT1 fails, stop, else do ACT2
+	ACT1 -o ACT2	If ACT1 succeeds, stop, else do ACT2
+			Note: -a has higher priority than -o
+	-name PATTERN	Match file name (w/o directory name) to PATTERN
+	-iname PATTERN	Case insensitive -name
+	-path PATTERN	Match path to PATTERN
+	-ipath PATTERN	Case insensitive -path
+	-regex PATTERN	Match path to regex PATTERN
+	-type X		File type is X (one of: f,d,l,b,c,s,p)
+	-executable	File is executable
+	-perm MASK	At least one mask bit (+MASK), all bits (-MASK),
+			or exactly MASK bits are set in file's mode
+	-mtime DAYS	mtime is greater than (+N), less than (-N),
+			or exactly N days in the past
+	-atime DAYS	atime +N/-N/N days in the past
+	-ctime DAYS	ctime +N/-N/N days in the past
+	-mmin MINS	mtime is greater than (+N), less than (-N),
+			or exactly N minutes in the past
+	-newer FILE	mtime is more recent than FILE's
+	-inum N		File has inode number N
+	-user NAME/ID	File is owned by given user
+	-group NAME/ID	File is owned by given group
+	-size N[bck]	File size is N (c:bytes,k:kbytes,b:512 bytes(def.))
+			+/-N: file size is bigger/smaller than N
+	-links N	Number of links is greater than (+N), less than (-N),
+			or exactly N
+	-empty		Match empty file/directory
+	-prune		If current file is directory, don't descend into it
+If none of the following actions is specified, -print is assumed
+	-print		Print file name
+	-print0		Print file name, NUL terminated
+	-exec CMD ARG ;	Run CMD with all instances of {} replaced by
+			file name. Fails if CMD exits with nonzero
+	-exec CMD ARG + Run CMD with {} replaced by list of file names
+	-ok CMD ARG ;   Prompt and run CMD with {} replaced
+	-delete		Delete current file/directory. Turns on -depth option
+	-quit		Exit
+
+[2026-12-20 13:41:17.559]Container exited with a non-zero exit code 1. Error file: prelaunch.err.
+Last 4096 bytes of prelaunch.err :
+find: unrecognized: -ls
+BusyBox v1.37.0 (2026-12-01 09:53:54 UTC) multi-call binary.
+
+Usage: find [-HL] [PATH]... [OPTIONS] [ACTIONS]
+
+Search for files and perform actions on them.
+First failed action stops processing of current file.
+Defaults: PATH is current directory, action is '-print'
+
+	-L,-follow	Follow symlinks
+	-H		...on command line only
+	-xdev		Don't descend directories on other filesystems
+	-maxdepth N	Descend at most N levels. -maxdepth 0 applies
+			actions to command line arguments only
+	-mindepth N	Don't act on first N levels
+	-depth		Act on directory *after* traversing it
+
+Actions:
+	( ACTIONS )	Group actions for -o / -a
+	! ACT		Invert ACT's success/failure
+	ACT1 [-a] ACT2	If ACT1 fails, stop, else do ACT2
+	ACT1 -o ACT2	If ACT1 succeeds, stop, else do ACT2
+			Note: -a has higher priority than -o
+	-name PATTERN	Match file name (w/o directory name) to PATTERN
+	-iname PATTERN	Case insensitive -name
+	-path PATTERN	Match path to PATTERN
+	-ipath PATTERN	Case insensitive -path
+	-regex PATTERN	Match path to regex PATTERN
+	-type X		File type is X (one of: f,d,l,b,c,s,p)
+	-executable	File is executable
+	-perm MASK	At least one mask bit (+MASK), all bits (-MASK),
+			or exactly MASK bits are set in file's mode
+	-mtime DAYS	mtime is greater than (+N), less than (-N),
+			or exactly N days in the past
+	-atime DAYS	atime +N/-N/N days in the past
+	-ctime DAYS	ctime +N/-N/N days in the past
+	-mmin MINS	mtime is greater than (+N), less than (-N),
+			or exactly N minutes in the past
+	-newer FILE	mtime is more recent than FILE's
+	-inum N		File has inode number N
+	-user NAME/ID	File is owned by given user
+	-group NAME/ID	File is owned by given group
+	-size N[bck]	File size is N (c:bytes,k:kbytes,b:512 bytes(def.))
+			+/-N: file size is bigger/smaller than N
+	-links N	Number of links is greater than (+N), less than (-N),
+			or exactly N
+	-empty		Match empty file/directory
+	-prune		If current file is directory, don't descend into it
+If none of the following actions is specified, -print is assumed
+	-print		Print file name
+	-print0		Print file name, NUL terminated
+	-exec CMD ARG ;	Run CMD with all instances of {} replaced by
+			file name. Fails if CMD exits with nonzero
+	-exec CMD ARG + Run CMD with {} replaced by list of file names
+	-ok CMD ARG ;   Prompt and run CMD with {} replaced
+	-delete		Delete current file/directory. Turns on -depth option
+	-quit		Exit
+
+For more detailed output, check the application tracking page: http://hadoop03:8088/cluster/app/application_1797773874039_0001 Then click on links to logs of each attempt.
+. Failing the application.
+2026-12-20 13:41:19,376 INFO mapreduce.Job: Counters: 0

@@ -1,0 +1,245 @@
++ await_count 3
++ for i in {1..50}
++ state
++ grep -Eq '"NumLiveDataNodes" *: *3,'
++ curl -fsS --max-time 20 'http://hadoop01:9870/jmx?qry=Hadoop:service=NameNode,name=FSNamesystemState'
++ grep -E '"(NumLiveDataNodes|NumDeadDataNodes|UnderReplicatedBlocks|LowRedundancyBlocks)"'
++ state
++ curl -fsS --max-time 20 'http://hadoop01:9870/jmx?qry=Hadoop:service=NameNode,name=FSNamesystemState'
++ grep -E '"(NumLiveDataNodes|NumDeadDataNodes|UnderReplicatedBlocks|LowRedundancyBlocks)"'
+    "UnderReplicatedBlocks" : 2,
+    "LowRedundancyBlocks" : 2,
+    "NumLiveDataNodes" : 3,
+    "NumDeadDataNodes" : 0,
++ return 0
++ check /lab-1797774117-745/words.txt 3
++ ctl hadoop01 'hostname; date -u; hdfs fsck /lab-1797774117-745/words.txt -files -blocks -locations'
++ bash scripts/ctl.sh run hadoop01 'hostname; date -u; hdfs fsck /lab-1797774117-745/words.txt -files -blocks -locations'
++ grep -E '(^[[:alnum:]-]+$|UTC|Live_repl|Under replicated|HEALTHY|CORRUPT|Target Replicas)'
++ tee /work/fsck-last.txt
+hadoop01
+Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=2 -XX:+UseSerialGC -Xss512k
+2026-12-20 13:46:10,688 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Connecting to namenode via http://hadoop01:9870/fsck?ugi=hadoop&files=1&blocks=1&locations=1&path=%2Flab-1797774117-745%2Fwords.txt
+Sun Dec 20 13:46:02 UTC 2026
+0. BP-1173904488-10.77.0.11-1797773758879:blk_1073741830_1006 len=36 Live_repl=3  [DatanodeInfoWithStorage[10.77.0.12:9866,DS-bf616967-adea-401d-ae50-55704b26baa2,DISK], DatanodeInfoWithStorage[10.77.0.13:9866,DS-a6bd4143-05c8-4240-9a6c-07505d80e8a1,DISK], DatanodeInfoWithStorage[10.77.0.11:9866,DS-5e0caec6-6531-4d02-a031-03d16b5b4209,DISK]]
+Status: HEALTHY
+The filesystem under path '/lab-1797774117-745/words.txt' is HEALTHY
++ grep -q Live_repl=3 /work/fsck-last.txt
++ trap restore EXIT
++ ctl hadoop03 'hostname; date -u; hdfs --daemon stop datanode'
++ bash scripts/ctl.sh run hadoop03 'hostname; date -u; hdfs --daemon stop datanode'
+hadoop03
+Sun Dec 20 13:46:20 UTC 2026
+WARNING: datanode did not stop gracefully after 5 seconds: Trying to kill with kill -9
+ERROR: Unable to kill 133
++ await_count 2
++ for i in {1..50}
++ state
++ grep -Eq '"NumLiveDataNodes" *: *2,'
++ curl -fsS --max-time 20 'http://hadoop01:9870/jmx?qry=Hadoop:service=NameNode,name=FSNamesystemState'
++ grep -E '"(NumLiveDataNodes|NumDeadDataNodes|UnderReplicatedBlocks|LowRedundancyBlocks)"'
++ sleep 5
++ for i in {1..50}
++ state
++ grep -Eq '"NumLiveDataNodes" *: *2,'
++ curl -fsS --max-time 20 'http://hadoop01:9870/jmx?qry=Hadoop:service=NameNode,name=FSNamesystemState'
++ grep -E '"(NumLiveDataNodes|NumDeadDataNodes|UnderReplicatedBlocks|LowRedundancyBlocks)"'
++ sleep 5
++ for i in {1..50}
++ state
++ grep -Eq '"NumLiveDataNodes" *: *2,'
++ curl -fsS --max-time 20 'http://hadoop01:9870/jmx?qry=Hadoop:service=NameNode,name=FSNamesystemState'
++ grep -E '"(NumLiveDataNodes|NumDeadDataNodes|UnderReplicatedBlocks|LowRedundancyBlocks)"'
++ sleep 5
++ for i in {1..50}
++ state
++ grep -Eq '"NumLiveDataNodes" *: *2,'
++ curl -fsS --max-time 20 'http://hadoop01:9870/jmx?qry=Hadoop:service=NameNode,name=FSNamesystemState'
++ grep -E '"(NumLiveDataNodes|NumDeadDataNodes|UnderReplicatedBlocks|LowRedundancyBlocks)"'
++ sleep 5
++ for i in {1..50}
++ state
++ grep -Eq '"NumLiveDataNodes" *: *2,'
++ curl -fsS --max-time 20 'http://hadoop01:9870/jmx?qry=Hadoop:service=NameNode,name=FSNamesystemState'
++ grep -E '"(NumLiveDataNodes|NumDeadDataNodes|UnderReplicatedBlocks|LowRedundancyBlocks)"'
++ sleep 5
++ for i in {1..50}
++ state
++ grep -Eq '"NumLiveDataNodes" *: *2,'
++ curl -fsS --max-time 20 'http://hadoop01:9870/jmx?qry=Hadoop:service=NameNode,name=FSNamesystemState'
++ grep -E '"(NumLiveDataNodes|NumDeadDataNodes|UnderReplicatedBlocks|LowRedundancyBlocks)"'
++ sleep 5
++ for i in {1..50}
++ grep -Eq '"NumLiveDataNodes" *: *2,'
++ state
++ curl -fsS --max-time 20 'http://hadoop01:9870/jmx?qry=Hadoop:service=NameNode,name=FSNamesystemState'
++ grep -E '"(NumLiveDataNodes|NumDeadDataNodes|UnderReplicatedBlocks|LowRedundancyBlocks)"'
++ sleep 5
++ for i in {1..50}
++ state
++ + curl grep -fsS -Eq --max-time '"NumLiveDataNodes" *: *2,'20 
+'http://hadoop01:9870/jmx?qry=Hadoop:service=NameNode,name=FSNamesystemState'
++ grep -E '"(NumLiveDataNodes|NumDeadDataNodes|UnderReplicatedBlocks|LowRedundancyBlocks)"'
++ sleep 5
++ for i in {1..50}
++ state
++ grep -Eq '"NumLiveDataNodes" *: *2,'
++ curl -fsS --max-time 20 'http://hadoop01:9870/jmx?qry=Hadoop:service=NameNode,name=FSNamesystemState'
++ grep -E '"(NumLiveDataNodes|NumDeadDataNodes|UnderReplicatedBlocks|LowRedundancyBlocks)"'
++ sleep 5
++ for i in {1..50}
++ state
++ grep -Eq '"NumLiveDataNodes" *: *2,'
++ curl -fsS --max-time 20 'http://hadoop01:9870/jmx?qry=Hadoop:service=NameNode,name=FSNamesystemState'
++ grep -E '"(NumLiveDataNodes|NumDeadDataNodes|UnderReplicatedBlocks|LowRedundancyBlocks)"'
++ sleep 5
++ for i in {1..50}
++ state
++ grep -Eq '"NumLiveDataNodes" *: *2,'
++ curl -fsS --max-time 20 'http://hadoop01:9870/jmx?qry=Hadoop:service=NameNode,name=FSNamesystemState'
++ grep -E '"(NumLiveDataNodes|NumDeadDataNodes|UnderReplicatedBlocks|LowRedundancyBlocks)"'
++ state
++ curl -fsS --max-time 20 'http://hadoop01:9870/jmx?qry=Hadoop:service=NameNode,name=FSNamesystemState'
++ grep -E '"(NumLiveDataNodes|NumDeadDataNodes|UnderReplicatedBlocks|LowRedundancyBlocks)"'
+    "UnderReplicatedBlocks" : 2,
+    "LowRedundancyBlocks" : 2,
+    "NumLiveDataNodes" : 2,
+    "NumDeadDataNodes" : 1,
++ return 0
++ check /lab-1797774117-745/words.txt 2
++ ctl hadoop01 'hostname; date -u; hdfs fsck /lab-1797774117-745/words.txt -files -blocks -locations'
++ bash scripts/ctl.sh run hadoop01 'hostname; date -u; hdfs fsck /lab-1797774117-745/words.txt -files -blocks -locations'
++ grep -E '(^[[:alnum:]-]+$|UTC|Live_repl|Under replicated|HEALTHY|CORRUPT|Target Replicas)'
++ tee /work/fsck-last.txt
+hadoop01
+Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=2 -XX:+UseSerialGC -Xss512k
+2026-12-20 13:47:34,146 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Connecting to namenode via http://hadoop01:9870/fsck?ugi=hadoop&files=1&blocks=1&locations=1&path=%2Flab-1797774117-745%2Fwords.txt
+Sun Dec 20 13:47:24 UTC 2026
+/lab-1797774117-745/words.txt 36 bytes, replicated: replication=3, 1 block(s):  Under replicated BP-1173904488-10.77.0.11-1797773758879:blk_1073741830_1006. Target Replicas is 3 but found 2 live replica(s), 0 decommissioned replica(s), 0 decommissioning replica(s).
+0. BP-1173904488-10.77.0.11-1797773758879:blk_1073741830_1006 len=36 Live_repl=2  [DatanodeInfoWithStorage[10.77.0.12:9866,DS-bf616967-adea-401d-ae50-55704b26baa2,DISK], DatanodeInfoWithStorage[10.77.0.11:9866,DS-5e0caec6-6531-4d02-a031-03d16b5b4209,DISK]]
+Status: HEALTHY
+The filesystem under path '/lab-1797774117-745/words.txt' is HEALTHY
++ grep -q Live_repl=2 /work/fsck-last.txt
++ ctl hadoop01 'hostname; hdfs dfs -put /tmp/lab-1797774117-745/words.txt /lab-1797774117-745/rebuild-1797774361'
++ bash scripts/ctl.sh run hadoop01 'hostname; hdfs dfs -put /tmp/lab-1797774117-745/words.txt /lab-1797774117-745/rebuild-1797774361'
+hadoop01
+Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=2 -XX:+UseSerialGC -Xss512k
+2026-12-20 13:47:56,466 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
++ check /lab-1797774117-745/rebuild-1797774361 2
++ grep -E '(^[[:alnum:]-]+$|UTC|Live_repl|Under replicated|HEALTHY|CORRUPT|Target Replicas)'
++ tee /work/fsck-last.txt
++ ctl hadoop01 'hostname; date -u; hdfs fsck /lab-1797774117-745/rebuild-1797774361 -files -blocks -locations'
++ bash scripts/ctl.sh run hadoop01 'hostname; date -u; hdfs fsck /lab-1797774117-745/rebuild-1797774361 -files -blocks -locations'
+hadoop01
+Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=2 -XX:+UseSerialGC -Xss512k
+2026-12-20 13:48:18,065 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Connecting to namenode via http://hadoop01:9870/fsck?ugi=hadoop&files=1&blocks=1&locations=1&path=%2Flab-1797774117-745%2Frebuild-1797774361
+Sun Dec 20 13:48:07 UTC 2026
+/lab-1797774117-745/rebuild-1797774361 36 bytes, replicated: replication=3, 1 block(s):  Under replicated BP-1173904488-10.77.0.11-1797773758879:blk_1073741841_1017. Target Replicas is 3 but found 2 live replica(s), 0 decommissioned replica(s), 0 decommissioning replica(s).
+0. BP-1173904488-10.77.0.11-1797773758879:blk_1073741841_1017 len=36 Live_repl=2  [DatanodeInfoWithStorage[10.77.0.12:9866,DS-bf616967-adea-401d-ae50-55704b26baa2,DISK], DatanodeInfoWithStorage[10.77.0.11:9866,DS-5e0caec6-6531-4d02-a031-03d16b5b4209,DISK]]
+Status: HEALTHY
+The filesystem under path '/lab-1797774117-745/rebuild-1797774361' is HEALTHY
++ grep -q Live_repl=2 /work/fsck-last.txt
++ restore
++ ctl hadoop03 'hostname; hdfs --daemon status datanode || hdfs --daemon start datanode'
++ bash scripts/ctl.sh run hadoop03 'hostname; hdfs --daemon status datanode || hdfs --daemon start datanode'
+hadoop03
++ trap - EXIT
++ await_count 3
++ for i in {1..50}
++ state
++ grep -Eq '"NumLiveDataNodes" *: *3,'
++ curl -fsS --max-time 20 'http://hadoop01:9870/jmx?qry=Hadoop:service=NameNode,name=FSNamesystemState'
++ grep -E '"(NumLiveDataNodes|NumDeadDataNodes|UnderReplicatedBlocks|LowRedundancyBlocks)"'
++ sleep 5
++ for i in {1..50}
++ state
++ grep -Eq '"NumLiveDataNodes" *: *3,'
++ + grep -E '"(NumLiveDataNodes|NumDeadDataNodes|UnderReplicatedBlocks|LowRedundancyBlocks)"'
+curl -fsS --max-time 20 'http://hadoop01:9870/jmx?qry=Hadoop:service=NameNode,name=FSNamesystemState'
++ sleep 5
++ for i in {1..50}
++ state
++ grep -Eq '"NumLiveDataNodes" *: *3,'
++ curl -fsS --max-time 20 'http://hadoop01:9870/jmx?qry=Hadoop:service=NameNode,name=FSNamesystemState'
++ grep -E '"(NumLiveDataNodes|NumDeadDataNodes|UnderReplicatedBlocks|LowRedundancyBlocks)"'
++ sleep 5
++ for i in {1..50}
++ state
++ grep -Eq '"NumLiveDataNodes" *: *3,'
++ curl -fsS --max-time 20 'http://hadoop01:9870/jmx?qry=Hadoop:service=NameNode,name=FSNamesystemState'
++ grep -E '"(NumLiveDataNodes|NumDeadDataNodes|UnderReplicatedBlocks|LowRedundancyBlocks)"'
++ sleep 5
++ for i in {1..50}
++ state
++ grep -Eq '"NumLiveDataNodes" *: *3,'
++ curl -fsS --max-time 20 'http://hadoop01:9870/jmx?qry=Hadoop:service=NameNode,name=FSNamesystemState'
++ grep -E '"(NumLiveDataNodes|NumDeadDataNodes|UnderReplicatedBlocks|LowRedundancyBlocks)"'
++ sleep 5
++ for i in {1..50}
++ state
++ curl -fsS --max-time 20 'http://hadoop01:9870/jmx?qry=Hadoop:service=NameNode,name=FSNamesystemState'
++ grep -Eq '"NumLiveDataNodes" *: *3,'
++ grep -E '"(NumLiveDataNodes|NumDeadDataNodes|UnderReplicatedBlocks|LowRedundancyBlocks)"'
++ sleep 5
++ for i in {1..50}
++ state
++ curl -fsS --max-time 20 'http://hadoop01:9870/jmx?qry=Hadoop:service=NameNode,name=FSNamesystemState'
++ grep -E '"(NumLiveDataNodes|NumDeadDataNodes|UnderReplicatedBlocks|LowRedundancyBlocks)"'
++ grep -Eq '"NumLiveDataNodes" *: *3,'
++ sleep 5
++ for i in {1..50}
++ state
++ grep -Eq '"NumLiveDataNodes" *: *3,'
++ curl -fsS --max-time 20 'http://hadoop01:9870/jmx?qry=Hadoop:service=NameNode,name=FSNamesystemState'
++ grep -E '"(NumLiveDataNodes|NumDeadDataNodes|UnderReplicatedBlocks|LowRedundancyBlocks)"'
++ state
++ curl -fsS --max-time 20 'http://hadoop01:9870/jmx?qry=Hadoop:service=NameNode,name=FSNamesystemState'
++ grep -E '"(NumLiveDataNodes|NumDeadDataNodes|UnderReplicatedBlocks|LowRedundancyBlocks)"'
+    "UnderReplicatedBlocks" : 2,
+    "LowRedundancyBlocks" : 2,
+    "NumLiveDataNodes" : 3,
+    "NumDeadDataNodes" : 0,
++ return 0
++ for i in {1..12}
++ check /lab-1797774117-745/rebuild-1797774361 3
++ ctl hadoop01 'hostname; date -u; hdfs fsck /lab-1797774117-745/rebuild-1797774361 -files -blocks -locations'
++ bash scripts/ctl.sh run hadoop01 'hostname; date -u; hdfs fsck /lab-1797774117-745/rebuild-1797774361 -files -blocks -locations'
++ grep -E '(^[[:alnum:]-]+$|UTC|Live_repl|Under replicated|HEALTHY|CORRUPT|Target Replicas)'
++ tee /work/fsck-last.txt
+hadoop01
+Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=2 -XX:+UseSerialGC -Xss512k
+2026-12-20 13:49:21,992 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Connecting to namenode via http://hadoop01:9870/fsck?ugi=hadoop&files=1&blocks=1&locations=1&path=%2Flab-1797774117-745%2Frebuild-1797774361
+Sun Dec 20 13:49:12 UTC 2026
+0. BP-1173904488-10.77.0.11-1797773758879:blk_1073741841_1017 len=36 Live_repl=3  [DatanodeInfoWithStorage[10.77.0.12:9866,DS-bf616967-adea-401d-ae50-55704b26baa2,DISK], DatanodeInfoWithStorage[10.77.0.11:9866,DS-5e0caec6-6531-4d02-a031-03d16b5b4209,DISK], DatanodeInfoWithStorage[10.77.0.13:9866,DS-a6bd4143-05c8-4240-9a6c-07505d80e8a1,DISK]]
+Status: HEALTHY
+The filesystem under path '/lab-1797774117-745/rebuild-1797774361' is HEALTHY
++ grep -q Live_repl=3 /work/fsck-last.txt
++ break
++ grep -q Live_repl=3 /work/fsck-last.txt
++ check /lab-1797774117-745/words.txt 3
++ ctl hadoop01 'hostname; date -u; hdfs fsck /lab-1797774117-745/words.txt -files -blocks -locations'
++ bash scripts/ctl.sh run hadoop01 'hostname; date -u; hdfs fsck /lab-1797774117-745/words.txt -files -blocks -locations'
++ grep -E '(^[[:alnum:]-]+$|UTC|Live_repl|Under replicated|HEALTHY|CORRUPT|Target Replicas)'
++ tee /work/fsck-last.txt
+hadoop01
+Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=2 -XX:+UseSerialGC -Xss512k
+2026-12-20 13:49:42,985 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Connecting to namenode via http://hadoop01:9870/fsck?ugi=hadoop&files=1&blocks=1&locations=1&path=%2Flab-1797774117-745%2Fwords.txt
+Sun Dec 20 13:49:34 UTC 2026
+0. BP-1173904488-10.77.0.11-1797773758879:blk_1073741830_1006 len=36 Live_repl=3  [DatanodeInfoWithStorage[10.77.0.12:9866,DS-bf616967-adea-401d-ae50-55704b26baa2,DISK], DatanodeInfoWithStorage[10.77.0.11:9866,DS-5e0caec6-6531-4d02-a031-03d16b5b4209,DISK], DatanodeInfoWithStorage[10.77.0.13:9866,DS-a6bd4143-05c8-4240-9a6c-07505d80e8a1,DISK]]
+Status: HEALTHY
+The filesystem under path '/lab-1797774117-745/words.txt' is HEALTHY
++ grep -q Live_repl=3 /work/fsck-last.txt
++ state
++ curl -fsS --max-time 20 'http://hadoop01:9870/jmx?qry=Hadoop:service=NameNode,name=FSNamesystemState'
++ grep -E '"(NumLiveDataNodes|NumDeadDataNodes|UnderReplicatedBlocks|LowRedundancyBlocks)"'
+    "UnderReplicatedBlocks" : 2,
+    "LowRedundancyBlocks" : 2,
+    "NumLiveDataNodes" : 3,
+    "NumDeadDataNodes" : 0,
++ echo PASS
+PASS

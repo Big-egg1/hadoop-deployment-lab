@@ -1,0 +1,44 @@
++ hostname
+lab
++ date -u
+Sun Dec 20 13:47:22 UTC 2026
++ uname -r
+6.12.120-0-virt
++ ip netns list
+hadoop03 (id: 2)
+hadoop02 (id: 1)
+hadoop01 (id: 0)
++ ip -br addr show master labbr
+v0@if4           UP             fe80::7842:b2ff:fe53:b972/64 
+v1@if6           UP             fe80::b487:c8ff:feda:f95f/64 
+v2@if8           UP             fe80::d856:a5ff:fe13:aa17/64 
++ for n in hadoop01 hadoop02 hadoop03
++ bash scripts/ctl.sh run hadoop01 'hostname; date -u; readlink /proc/self/ns/{net,uts,pid,mnt}; ls -id /data; find --version | head -1'
+hadoop01
+Sun Dec 20 13:47:24 UTC 2026
+net:[4026532135]
+uts:[4026532189]
+pid:[4026532190]
+mnt:[4026532188]
+3205 /data
+find (GNU findutils) 4.10.0
++ for n in hadoop01 hadoop02 hadoop03
++ bash scripts/ctl.sh run hadoop02 'hostname; date -u; readlink /proc/self/ns/{net,uts,pid,mnt}; ls -id /data; find --version | head -1'
+hadoop02
+Sun Dec 20 13:47:26 UTC 2026
+net:[4026532187]
+uts:[4026532244]
+pid:[4026532245]
+mnt:[4026532243]
+3216 /data
+find (GNU findutils) 4.10.0
++ for n in hadoop01 hadoop02 hadoop03
++ bash scripts/ctl.sh run hadoop03 'hostname; date -u; readlink /proc/self/ns/{net,uts,pid,mnt}; ls -id /data; find --version | head -1'
+hadoop03
+Sun Dec 20 13:47:28 UTC 2026
+net:[4026532242]
+uts:[4026532299]
+pid:[4026532300]
+mnt:[4026532298]
+3227 /data
+find (GNU findutils) 4.10.0

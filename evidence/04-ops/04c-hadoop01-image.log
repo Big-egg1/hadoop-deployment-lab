@@ -1,0 +1,53 @@
++ ctl 'hostname; date -u; grep "Rejecting a fsimage" /data/logs/*-namenode-*.log || true; ls -lh /data/name/current'
++ bash scripts/ctl.sh run hadoop01 'hostname; date -u; grep "Rejecting a fsimage" /data/logs/*-namenode-*.log || true; ls -lh /data/name/current'
+hadoop01
+Sun Dec 20 13:49:52 UTC 2026
+2026-12-20 13:40:47,547 INFO org.apache.hadoop.hdfs.server.namenode.ImageServlet: Rejecting a fsimage due to small time delta and txnid delta. Time since previous checkpoint is 286 expecting at least 2700 txnid delta since previous checkpoint is 40 expecting at least 1000000
+total 1.1M
+-rw-r--r-- 1 hadoop hadoop  215 Dec 20 13:35 VERSION
+-rw-r--r-- 1 hadoop hadoop 4.0K Dec 20 13:40 edits_0000000000000000001-0000000000000000040
+-rw-r--r-- 1 hadoop hadoop 1.0M Dec 20 13:48 edits_inprogress_0000000000000000041
+-rw-r--r-- 1 hadoop hadoop  401 Dec 20 13:36 fsimage_0000000000000000000
+-rw-r--r-- 1 hadoop hadoop   62 Dec 20 13:36 fsimage_0000000000000000000.md5
+-rw-r--r-- 1 hadoop hadoop    3 Dec 20 13:40 seen_txid
++ ctl 'hdfs dfsadmin -safemode get'
++ bash scripts/ctl.sh run hadoop01 'hdfs dfsadmin -safemode get'
++ grep 'Safe mode is OFF'
+Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=2 -XX:+UseSerialGC -Xss512k
+2026-12-20 13:50:00,018 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Safe mode is OFF
++ trap leave EXIT
++ ctl 'hdfs dfsadmin -safemode enter'
++ bash scripts/ctl.sh run hadoop01 'hdfs dfsadmin -safemode enter'
+Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=2 -XX:+UseSerialGC -Xss512k
+2026-12-20 13:50:14,620 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Safe mode is ON
++ ctl 'hdfs dfsadmin -saveNamespace'
++ bash scripts/ctl.sh run hadoop01 'hdfs dfsadmin -saveNamespace'
+Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=2 -XX:+UseSerialGC -Xss512k
+2026-12-20 13:50:34,229 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Save namespace successful
++ leave
++ ctl 'hdfs dfsadmin -safemode leave'
++ bash scripts/ctl.sh run hadoop01 'hdfs dfsadmin -safemode leave'
+Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=2 -XX:+UseSerialGC -Xss512k
+2026-12-20 13:50:57,272 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Safe mode is OFF
++ trap - EXIT
++ ctl 'hostname; date -u; ls -lh /data/name/current; hdfs dfsadmin -safemode get'
++ bash scripts/ctl.sh run hadoop01 'hostname; date -u; ls -lh /data/name/current; hdfs dfsadmin -safemode get'
+hadoop01
+Sun Dec 20 13:51:07 UTC 2026
+total 1.1M
+-rw-r--r-- 1 hadoop hadoop  215 Dec 20 13:50 VERSION
+-rw-r--r-- 1 hadoop hadoop 4.0K Dec 20 13:40 edits_0000000000000000001-0000000000000000040
+-rw-r--r-- 1 hadoop hadoop  12K Dec 20 13:50 edits_0000000000000000041-0000000000000000136
+-rw-r--r-- 1 hadoop hadoop 1.0M Dec 20 13:50 edits_inprogress_0000000000000000137
+-rw-r--r-- 1 hadoop hadoop  401 Dec 20 13:36 fsimage_0000000000000000000
+-rw-r--r-- 1 hadoop hadoop   62 Dec 20 13:36 fsimage_0000000000000000000.md5
+-rw-r--r-- 1 hadoop hadoop 2.3K Dec 20 13:50 fsimage_0000000000000000136
+-rw-r--r-- 1 hadoop hadoop   62 Dec 20 13:50 fsimage_0000000000000000136.md5
+-rw-r--r-- 1 hadoop hadoop    4 Dec 20 13:50 seen_txid
+Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=2 -XX:+UseSerialGC -Xss512k
+2026-12-20 13:51:18,769 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Safe mode is OFF

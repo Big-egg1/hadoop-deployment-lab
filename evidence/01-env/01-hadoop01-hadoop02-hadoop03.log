@@ -1,0 +1,50 @@
+lab $ bash scripts/ctl.sh run hadoop01 'hostname; date -u; ip -br addr; java -version; jps'
+hadoop01
+Sun Dec 20 13:37:50 UTC 2026
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+p0@if5           UP             10.77.0.11/24 fe80::3411:d9ff:fea3:f87d/64 
+Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=2 -XX:+UseSerialGC -Xss512k
+openjdk version "11.0.30" 2026-01-20
+OpenJDK Runtime Environment (build 11.0.30+7-alpine-r0)
+OpenJDK 64-Bit Server VM (build 11.0.30+7-alpine-r0, mixed mode)
+Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=2 -XX:+UseSerialGC -Xss512k
+119 NameNode
+184 DataNode
+457 Jps
+265 NodeManager
+lab $ bash scripts/ctl.sh run hadoop02 'hostname; date -u; ip -br addr; java -version; jps'
+hadoop02
+Sun Dec 20 13:38:02 UTC 2026
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+p1@if7           UP             10.77.0.12/24 fe80::3059:c2ff:fe62:b20d/64 
+Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=2 -XX:+UseSerialGC -Xss512k
+openjdk version "11.0.30" 2026-01-20
+OpenJDK Runtime Environment (build 11.0.30+7-alpine-r0)
+OpenJDK 64-Bit Server VM (build 11.0.30+7-alpine-r0, mixed mode)
+Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=2 -XX:+UseSerialGC -Xss512k
+66 DataNode
+133 NodeManager
+201 SecondaryNameNode
+363 Jps
+lab $ bash scripts/ctl.sh run hadoop03 'hostname; date -u; ip -br addr; java -version; jps'
+hadoop03
+Sun Dec 20 13:38:13 UTC 2026
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+p2@if9           UP             10.77.0.13/24 fe80::ccf:9fff:fe42:e027/64 
+Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=2 -XX:+UseSerialGC -Xss512k
+openjdk version "11.0.30" 2026-01-20
+OpenJDK Runtime Environment (build 11.0.30+7-alpine-r0)
+OpenJDK 64-Bit Server VM (build 11.0.30+7-alpine-r0, mixed mode)
+Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=2 -XX:+UseSerialGC -Xss512k
+68 ResourceManager
+133 DataNode
+573 Jps
+207 NodeManager
+lab $ bash scripts/ctl.sh run hadoop01 'cat /etc/hosts; for n in $(cat runtime/workers); do ssh -o BatchMode=yes $n hostname; done'
+127.0.0.1 localhost lab
+10.77.0.11 hadoop01
+10.77.0.12 hadoop02
+10.77.0.13 hadoop03
+hadoop01
+hadoop02
+hadoop03

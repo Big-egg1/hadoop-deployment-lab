@@ -1,0 +1,95 @@
++ bash scripts/ctl.sh run hadoop01 'hostname; date -u; hdfs fsck / -files -blocks -locations'
+hadoop01
+Sun Dec 20 13:50:01 UTC 2026
+Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=2 -XX:+UseSerialGC -Xss512k
+2026-12-20 13:50:07,323 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Connecting to namenode via http://hadoop01:9870/fsck?ugi=hadoop&files=1&blocks=1&locations=1&path=%2F
+FSCK started by hadoop (auth:SIMPLE) from /10.77.0.11 for path / at Sun Dec 20 13:50:15 GMT 2026
+
+/ <dir>
+/lab-1797773918-513 <dir>
+/lab-1797773918-513/words.txt 36 bytes, replicated: replication=3, 1 block(s):  OK
+0. BP-1173904488-10.77.0.11-1797773758879:blk_1073741825_1001 len=36 Live_repl=3  [DatanodeInfoWithStorage[10.77.0.12:9866,DS-bf616967-adea-401d-ae50-55704b26baa2,DISK], DatanodeInfoWithStorage[10.77.0.11:9866,DS-5e0caec6-6531-4d02-a031-03d16b5b4209,DISK], DatanodeInfoWithStorage[10.77.0.13:9866,DS-a6bd4143-05c8-4240-9a6c-07505d80e8a1,DISK]]
+
+/lab-1797774117-745 <dir>
+/lab-1797774117-745/out <dir>
+/lab-1797774117-745/out/_SUCCESS 0 bytes, replicated: replication=3, 0 block(s):  OK
+
+/lab-1797774117-745/out/part-r-00000 23 bytes, replicated: replication=3, 1 block(s):  OK
+0. BP-1173904488-10.77.0.11-1797773758879:blk_1073741837_1013 len=23 Live_repl=3  [DatanodeInfoWithStorage[10.77.0.11:9866,DS-5e0caec6-6531-4d02-a031-03d16b5b4209,DISK], DatanodeInfoWithStorage[10.77.0.12:9866,DS-bf616967-adea-401d-ae50-55704b26baa2,DISK], DatanodeInfoWithStorage[10.77.0.13:9866,DS-a6bd4143-05c8-4240-9a6c-07505d80e8a1,DISK]]
+
+/lab-1797774117-745/rebuild-1797774361 36 bytes, replicated: replication=3, 1 block(s):  OK
+0. BP-1173904488-10.77.0.11-1797773758879:blk_1073741841_1017 len=36 Live_repl=3  [DatanodeInfoWithStorage[10.77.0.12:9866,DS-bf616967-adea-401d-ae50-55704b26baa2,DISK], DatanodeInfoWithStorage[10.77.0.11:9866,DS-5e0caec6-6531-4d02-a031-03d16b5b4209,DISK], DatanodeInfoWithStorage[10.77.0.13:9866,DS-a6bd4143-05c8-4240-9a6c-07505d80e8a1,DISK]]
+
+/lab-1797774117-745/words.txt 36 bytes, replicated: replication=3, 1 block(s):  OK
+0. BP-1173904488-10.77.0.11-1797773758879:blk_1073741830_1006 len=36 Live_repl=3  [DatanodeInfoWithStorage[10.77.0.12:9866,DS-bf616967-adea-401d-ae50-55704b26baa2,DISK], DatanodeInfoWithStorage[10.77.0.11:9866,DS-5e0caec6-6531-4d02-a031-03d16b5b4209,DISK], DatanodeInfoWithStorage[10.77.0.13:9866,DS-a6bd4143-05c8-4240-9a6c-07505d80e8a1,DISK]]
+
+/tmp <dir>
+/tmp/hadoop-yarn <dir>
+/tmp/hadoop-yarn/staging <dir>
+/tmp/hadoop-yarn/staging/hadoop <dir>
+/tmp/hadoop-yarn/staging/hadoop/.staging <dir>
+/tmp/hadoop-yarn/staging/hadoop/.staging/job_1797773874039_0001 <dir>
+/tmp/hadoop-yarn/staging/hadoop/.staging/job_1797773874039_0001/job.jar 281348 bytes, replicated: replication=10, 1 block(s):  Under replicated BP-1173904488-10.77.0.11-1797773758879:blk_1073741826_1002. Target Replicas is 10 but found 3 live replica(s), 0 decommissioned replica(s), 0 decommissioning replica(s).
+0. BP-1173904488-10.77.0.11-1797773758879:blk_1073741826_1002 len=281348 Live_repl=3  [DatanodeInfoWithStorage[10.77.0.11:9866,DS-5e0caec6-6531-4d02-a031-03d16b5b4209,DISK], DatanodeInfoWithStorage[10.77.0.12:9866,DS-bf616967-adea-401d-ae50-55704b26baa2,DISK], DatanodeInfoWithStorage[10.77.0.13:9866,DS-a6bd4143-05c8-4240-9a6c-07505d80e8a1,DISK]]
+
+/tmp/hadoop-yarn/staging/hadoop/.staging/job_1797773874039_0001/job.split 121 bytes, replicated: replication=10, 1 block(s):  Under replicated BP-1173904488-10.77.0.11-1797773758879:blk_1073741827_1003. Target Replicas is 10 but found 3 live replica(s), 0 decommissioned replica(s), 0 decommissioning replica(s).
+0. BP-1173904488-10.77.0.11-1797773758879:blk_1073741827_1003 len=121 Live_repl=3  [DatanodeInfoWithStorage[10.77.0.12:9866,DS-bf616967-adea-401d-ae50-55704b26baa2,DISK], DatanodeInfoWithStorage[10.77.0.11:9866,DS-5e0caec6-6531-4d02-a031-03d16b5b4209,DISK], DatanodeInfoWithStorage[10.77.0.13:9866,DS-a6bd4143-05c8-4240-9a6c-07505d80e8a1,DISK]]
+
+/tmp/hadoop-yarn/staging/hadoop/.staging/job_1797773874039_0001/job.splitmetainfo 40 bytes, replicated: replication=3, 1 block(s):  OK
+0. BP-1173904488-10.77.0.11-1797773758879:blk_1073741828_1004 len=40 Live_repl=3  [DatanodeInfoWithStorage[10.77.0.11:9866,DS-5e0caec6-6531-4d02-a031-03d16b5b4209,DISK], DatanodeInfoWithStorage[10.77.0.12:9866,DS-bf616967-adea-401d-ae50-55704b26baa2,DISK], DatanodeInfoWithStorage[10.77.0.13:9866,DS-a6bd4143-05c8-4240-9a6c-07505d80e8a1,DISK]]
+
+/tmp/hadoop-yarn/staging/hadoop/.staging/job_1797773874039_0001/job.xml 236447 bytes, replicated: replication=3, 1 block(s):  OK
+0. BP-1173904488-10.77.0.11-1797773758879:blk_1073741829_1005 len=236447 Live_repl=3  [DatanodeInfoWithStorage[10.77.0.11:9866,DS-5e0caec6-6531-4d02-a031-03d16b5b4209,DISK], DatanodeInfoWithStorage[10.77.0.12:9866,DS-bf616967-adea-401d-ae50-55704b26baa2,DISK], DatanodeInfoWithStorage[10.77.0.13:9866,DS-a6bd4143-05c8-4240-9a6c-07505d80e8a1,DISK]]
+
+/tmp/hadoop-yarn/staging/history <dir>
+/tmp/hadoop-yarn/staging/history/done_intermediate <dir>
+/tmp/hadoop-yarn/staging/history/done_intermediate/hadoop <dir>
+/tmp/hadoop-yarn/staging/history/done_intermediate/hadoop/job_1797773874039_0002-1797774215735-hadoop-word+count-1797774333497-1-1-SUCCEEDED-default-1797774266538.jhist 22085 bytes, replicated: replication=3, 1 block(s):  OK
+0. BP-1173904488-10.77.0.11-1797773758879:blk_1073741839_1015 len=22085 Live_repl=3  [DatanodeInfoWithStorage[10.77.0.11:9866,DS-5e0caec6-6531-4d02-a031-03d16b5b4209,DISK], DatanodeInfoWithStorage[10.77.0.12:9866,DS-bf616967-adea-401d-ae50-55704b26baa2,DISK], DatanodeInfoWithStorage[10.77.0.13:9866,DS-a6bd4143-05c8-4240-9a6c-07505d80e8a1,DISK]]
+
+/tmp/hadoop-yarn/staging/history/done_intermediate/hadoop/job_1797773874039_0002.summary 441 bytes, replicated: replication=3, 1 block(s):  OK
+0. BP-1173904488-10.77.0.11-1797773758879:blk_1073741838_1014 len=441 Live_repl=3  [DatanodeInfoWithStorage[10.77.0.11:9866,DS-5e0caec6-6531-4d02-a031-03d16b5b4209,DISK], DatanodeInfoWithStorage[10.77.0.12:9866,DS-bf616967-adea-401d-ae50-55704b26baa2,DISK], DatanodeInfoWithStorage[10.77.0.13:9866,DS-a6bd4143-05c8-4240-9a6c-07505d80e8a1,DISK]]
+
+/tmp/hadoop-yarn/staging/history/done_intermediate/hadoop/job_1797773874039_0002_conf.xml 273313 bytes, replicated: replication=3, 1 block(s):  OK
+0. BP-1173904488-10.77.0.11-1797773758879:blk_1073741840_1016 len=273313 Live_repl=3  [DatanodeInfoWithStorage[10.77.0.12:9866,DS-bf616967-adea-401d-ae50-55704b26baa2,DISK], DatanodeInfoWithStorage[10.77.0.11:9866,DS-5e0caec6-6531-4d02-a031-03d16b5b4209,DISK], DatanodeInfoWithStorage[10.77.0.13:9866,DS-a6bd4143-05c8-4240-9a6c-07505d80e8a1,DISK]]
+
+
+Status: HEALTHY
+ Number of data-nodes:	3
+ Number of racks:		1
+ Total dirs:			13
+ Total symlinks:		0
+
+Replicated Blocks:
+ Total size:	813926 B
+ Total files:	12
+ Total blocks (validated):	11 (avg. block size 73993 B)
+ Minimally replicated blocks:	11 (100.0 %)
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	2 (18.181818 %)
+ Mis-replicated blocks:		0 (0.0 %)
+ Default replication factor:	3
+ Average block replication:	3.0
+ Missing blocks:		0
+ Corrupt blocks:		0
+ Missing replicas:		14 (29.787233 %)
+ Blocks queued for replication:	0
+
+Erasure Coded Block Groups:
+ Total size:	0 B
+ Total files:	0
+ Total block groups (validated):	0
+ Minimally erasure-coded block groups:	0
+ Over-erasure-coded block groups:	0
+ Under-erasure-coded block groups:	0
+ Unsatisfactory placement block groups:	0
+ Average block group size:	0.0
+ Missing block groups:		0
+ Corrupt block groups:		0
+ Missing internal blocks:	0
+ Blocks queued for replication:	0
+FSCK ended at Sun Dec 20 13:50:15 GMT 2026 in 52 milliseconds
+
+
+The filesystem under path '/' is HEALTHY

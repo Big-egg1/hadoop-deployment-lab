@@ -2,6 +2,8 @@
 const fs=require('node:fs'), path=require('node:path')
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const plans=[
+ ['04-ops/04e-', '04e-hadoop01-final', /bash scripts\/ctl|^hadoop0|UTC|Replication [0-9]+ set|Under-replicated blocks|Missing blocks|Corrupt blocks|Total blocks \(validated\)|Average block replication|HEALTHY|both report/],
+ ['01-env/01b-', '01b-hadoop01-hadoop02-hadoop03', /./],
  ['01-env/01-', '01-hadoop01-hadoop02-hadoop03', /^(?!Picked up|OpenJDK|lo |$)/],
  ['02-config/02-', '02-hadoop01-hadoop02-hadoop03', /sha256sum|^[a-f0-9]{64}  (core-site|hdfs-site|yarn-site|mapred-site|workers|hadoop-env)|^hadoop0[123]$/],
  ['03-functional/03a-', '03a-hadoop01-error', /\$ hadoop jar|Submitted application|failed with state|find: unrecognized|BusyBox v/],
