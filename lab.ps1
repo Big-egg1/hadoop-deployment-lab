@@ -12,9 +12,10 @@ function Invoke-LabCommand([string]$Cmd){
 switch($Action){
     prepare { & ./vm/prepare.ps1 }
     boot {
-        if(!(Test-Path .local/cluster.cpio)){throw 'Run prepare first'}
+        $image=if($env:LAB_TUTORIAL -eq '1'){'tutorial/ha.cpio'}else{'cluster.cpio'}
+        if(!(Test-Path ".local/$image")){throw 'Run prepare first'}
         if(Get-NetTCPConnection -LocalPort 22391 -State Listen -ErrorAction SilentlyContinue){throw 'Port 22391 already in use'}
-        $vm=Start-Process -WindowStyle Hidden -WorkingDirectory "$PWD/.local" -FilePath "$PWD/.local/qemu/qemu-system-x86_64.exe" -ArgumentList '-L qemu/share -machine q35 -accel tcg,thread=multi -cpu max -smp 4 -m 6500 -kernel vmlinuz-virt -initrd cluster.cpio -append "console=ttyS0 quiet random.trust_cpu=on" -display none -monitor none -serial file:boot.txt -nic user,model=e1000,restrict=on,hostfwd=tcp:127.0.0.1:22391-:22 -no-reboot' -PassThru
+        $vm=Start-Process -WindowStyle Hidden -WorkingDirectory "$PWD/.local" -FilePath "$PWD/.local/qemu/qemu-system-x86_64.exe" -ArgumentList ('-L qemu/share -machine q35 -accel tcg,thread=multi -cpu max -smp 4 -m 6500 -kernel vmlinuz-virt -initrd cluster.cpio -append "console=ttyS0 quiet random.trust_cpu=on" -display none -monitor none -serial file:boot.txt -nic user,model=e1000,restrict=on,hostfwd=tcp:127.0.0.1:22391-:22 -no-reboot'.Replace('cluster.cpio', $image)) -PassThru
         Start-Sleep 3
         if($vm.HasExited){throw 'QEMU could not start'}
         for($i=0;$i -lt 90;$i++){

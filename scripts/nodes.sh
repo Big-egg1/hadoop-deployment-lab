@@ -44,6 +44,13 @@ for i in 0 1 2; do
       mount --bind "$2/tmp" /tmp
       mount --bind "$2/data" /data
       mount --bind "$2/home" /home/hadoop
+      if test -e /opt/installs/hadoop3.1.4; then
+        for d in hadoop3.1.4 zookeeper3.4.6 journalnode; do
+          mkdir -p "/opt/installs/$d/data" "/data/$d"
+          chown hadoop:hadoop "/data/$d"
+          mount --bind "/data/$d" "/opt/installs/$d/data"
+        done
+      fi
       /usr/sbin/sshd -e -h "$2/ssh/host" -o PidFile="$2/ssh/pid" -o PasswordAuthentication=no -o AllowUsers=hadoop
       # As PID 1, bash also reaps orphaned daemon processes.
       while :; do sleep 300 & wait "$!" || true; done
@@ -53,6 +60,11 @@ done
 cp /root/.ssh/lab "/nodes/${nodes[0]}/home/.ssh/id_ed25519"
 cp /root/.ssh/cluster_hosts "/nodes/${nodes[0]}/home/.ssh/known_hosts"
 chown -R hadoop:hadoop "/nodes/${nodes[0]}/home/.ssh"
+if test -e /opt/installs/hadoop3.1.4; then
+  cp /root/.ssh/lab "/nodes/$second/home/.ssh/id_ed25519"
+  cp /root/.ssh/cluster_hosts "/nodes/$second/home/.ssh/known_hosts"
+  chown -R hadoop:hadoop "/nodes/$second/home/.ssh"
+fi
 sleep 2
 for n in "${nodes[@]}"; do
   ssh -i /root/.ssh/lab -o UserKnownHostsFile=/root/.ssh/cluster_hosts -o BatchMode=yes hadoop@"$n" 'hostname; ip -br addr; date -u'

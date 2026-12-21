@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+  <property><name>dfs.replication</name><value>3</value></property>
+  <property><name>dfs.nameservices</name><value>hdfs-cluster</value></property>
+  <property><name>dfs.ha.namenodes.hdfs-cluster</name><value>nn1,nn2</value></property>
+  <property><name>dfs.namenode.rpc-address.hdfs-cluster.nn1</name><value>hadoop11:8020</value></property>
+  <property><name>dfs.namenode.rpc-address.hdfs-cluster.nn2</name><value>hadoop12:8020</value></property>
+  <property><name>dfs.namenode.http-address.hdfs-cluster.nn1</name><value>hadoop11:9870</value></property>
+  <property><name>dfs.namenode.http-address.hdfs-cluster.nn2</name><value>hadoop12:9870</value></property>
+  <property><name>dfs.journalnode.edits.dir</name><value>/opt/installs/journalnode/data</value></property>
+  <property><name>dfs.namenode.shared.edits.dir</name><value>qjournal://hadoop11:8485;hadoop12:8485;hadoop13:8485/hdfs-cluster</value></property>
+  <property><name>dfs.ha.automatic-failover.enabled</name><value>true</value></property>
+  <property><name>dfs.client.failover.proxy.provider.hdfs-cluster</name><value>org.apache.hadoop.hdfs.server.namenode.ha.ConfiguredFailoverProxyProvider</value></property>
+  <property><name>dfs.ha.fencing.methods</name><value>shell(/bin/bash /work/scripts/fence.sh)</value></property>
+  <property><name>dfs.namenode.safemode.extension</name><value>5000</value></property>
+  <property><name>dfs.namenode.heartbeat.recheck-interval</name><value>15000</value></property>
+  <property><name>dfs.ha.tail-edits.period</name><value>5</value></property>
+  <property><name>dfs.ha.log-roll.period</name><value>60</value></property>
+  <property><name>dfs.namenode.checkpoint.period</name><value>180</value></property>
+  <property><name>dfs.namenode.checkpoint.check.period</name><value>30</value></property>
+
+</configuration>
