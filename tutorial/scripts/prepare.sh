@@ -14,5 +14,18 @@ cp runtime/zoo.cfg /opt/installs/zookeeper3.4.6/conf/zoo.cfg
 printf '%s\n' "${nodes[@]}" >runtime/workers
 for i in 0 1 2; do
   n=${nodes[i]}
-  bash scripts/ctl.sh run "$n" "set -e; hostname; mkdir -p /data/{logs,pid,yarn}; java -version; echo $((11+i)) >\$ZOOKEEPER_HOME/data/myid; cat \$ZOOKEEPER_HOME/data/myid; cd /data/logs; zkServer.sh start"
+  bash scripts/ctl.sh run "$n" "set -e; hostname; mkdir -p /data/{logs,pid,yarn}; java -version; expected=$((11+i)); "'
+    idfile="$ZOOKEEPER_HOME/data/myid"
+    if test -e "$idfile"; then
+      test "$(cat "$idfile")" = "$expected" || { echo "Unexpected myid, check hosts"; exit 1; }
+    else
+      echo "$expected" >"$idfile"
+    fi
+    cat "$idfile"
+    cd /data/logs
+    if jps | grep -Eq "^[0-9]+ QuorumPeerMain$"; then
+      echo "ZooKeeper already running"
+    else
+      zkServer.sh start
+    fi'
 done

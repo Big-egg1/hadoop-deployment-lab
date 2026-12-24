@@ -10,4 +10,4 @@ node_modules/
 *.tmp
 *.log
 !evidence/**/*.log
-!tutorial/evidence/*.log
+!tutorial/evidence/**/*.log

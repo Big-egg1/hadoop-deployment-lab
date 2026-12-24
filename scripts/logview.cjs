@@ -16,16 +16,17 @@ const plans=[
 const tutorial=process.argv.includes('--tutorial')
 const base=tutorial?'tutorial/evidence/':'evidence/'
 const course=[
- ['./01-hadoop11','01-hadoop11-cluster',/^(lab |hadoop|Mon |\d+ |192\.|openjdk)/],
- ['./01-hadoop12','01-hadoop12-quorum',/./],
- ['./02-hadoop13','02-hadoop13-client',/UTC|^hadoop13|CONNECTED|NodeDataChanged|^\[zookeeper|^Created|^before|^after|^hadoop-ha|^\[ActiveBread|^\[yarn-cluster/],
- ['./03-hadoop12','03-hadoop12-bootstrap',/^\+ bash scripts\/ctl|^Formatting using clusterid|successfully formatted|Found nn:|Downloaded file fsimage|^HDFS_STARTED/],
- ['./05-hadoop11','05-hadoop11-wordcount',/^\+ hadoop11 \$ (hostname|hdfs |hadoop jar|cmp|diff)|^hadoop11$|^Mon |Live_repl=3  \[|HEALTHY|Submitted application|completed successfully|map \d+% reduce|^(hadoop|hdfs|yarn)\s+\d|^PASS/],
- ['./06-hadoop11','06-hadoop11-nn',/^(Mon |hadoop|BEFORE|AUTOMATIC|PASS|namenode PID|\+ bash scripts)/],
- ['./07-hadoop11','07-hadoop11-rm',/^(Mon |hadoop|BEFORE|AUTOMATIC|PASS|resourcemanager PID|\+ bash scripts)/],
- ['./08-hadoop11','08-hadoop11-read',/^\+ hadoop11|^hadoop|^hdfs|^yarn|^Mon |^PASS|after-\d+/],
- ['./09-hadoop12','09-hadoop12-events',/^(\+ |hadoop|Mon )|Trying to make|Successfully transitioned|successfully fenced|Transitioned to active|become active|transition to active|Fencing successful/i]
+ ['01-cluster/01-hadoop11','01-hadoop11-cluster',/^(lab |hadoop|Mon |\d+ |192\.|openjdk)/],
+ ['01-cluster/01-hadoop12','01-hadoop12-quorum',/./],
+ ['02-watch/02-hadoop13','02-hadoop13-client',/UTC|^hadoop13|CONNECTED|NodeDataChanged|^\[zookeeper|^Created|^before|^after|^hadoop-ha|^\[ActiveBread|^\[yarn-cluster/],
+ ['03-hdfs/03-hadoop12','03-hadoop12-bootstrap',/^\+ bash scripts\/ctl|^Formatting using clusterid|successfully formatted|Found nn:|Downloaded file fsimage|^HDFS_STARTED/],
+ ['05-wordcount/05-hadoop11','05-hadoop11-wordcount',/^\+ hadoop11 \$ (hostname|hdfs |hadoop jar|cmp|diff)|^hadoop11$|^Mon |Live_repl=3  \[|HEALTHY|Submitted application|completed successfully|map \d+% reduce|^(hadoop|hdfs|yarn)\s+\d|^PASS/],
+ ['06-nn-failover/06-hadoop11','06-hadoop11-nn',/^(Mon |hadoop|BEFORE|AUTOMATIC|PASS|namenode PID|\+ bash scripts)/],
+ ['07-rm-failover/07-hadoop11','07-hadoop11-rm',/^(Mon |hadoop|BEFORE|AUTOMATIC|PASS|resourcemanager PID|\+ bash scripts)/],
+ ['08-read/08-hadoop11','08-hadoop11-read',/^\+ hadoop11|^hadoop|^hdfs|^yarn|^Mon |^PASS|after-\d+/],
+ ['09-health/09-hadoop12','09-hadoop12-events',/^(\+ |hadoop|Mon )|Trying to make|Successfully transitioned|successfully fenced|Transitioned to active|become active|transition to active|Fencing successful/i]
 ]
+fs.mkdirSync('.local',{recursive:true})
 const jobs=[]
 for(const [prefix,stem,rx] of (tutorial?course:plans)){
  const [dir,start]=prefix.split('/')
